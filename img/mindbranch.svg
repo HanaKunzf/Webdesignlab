@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" font-family="Nunito Sans,Segoe UI,Arial,sans-serif">
+<rect width="900" height="600" fill="#ffffff"/>
+<defs><linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3e6e8"/><stop offset="1" stop-color="#a9afb3"/></linearGradient></defs>
+<rect x="130" y="70" width="640" height="420" rx="22" fill="#1b1b1d"/>
+<rect x="146" y="86" width="608" height="384" rx="6" fill="#f7f8fa"/>
+<rect x="408" y="70" width="84" height="16" rx="6" fill="#1b1b1d"/>
+<rect x="146" y="86" width="608" height="34" fill="#ffffff"/>
+<text x="162" y="108" font-size="14" font-weight="800" fill="#1f2a37">MindBranch</text>
+<g font-size="10" fill="#5b6470"><text x="470" y="107">Mapa</text><text x="510" y="107">Osnova</text><text x="556" y="107">Kalendář</text><text x="610" y="107">Gantt</text></g>
+<rect x="660" y="96" width="80" height="18" rx="9" fill="#4a9fa1"/><text x="672" y="109" font-size="10" font-weight="700" fill="#fff">+ Nový uzel</text>
+<g stroke="#9fb3c3" stroke-width="2" fill="none">
+<path d="M450 290 C400 260 360 200 300 180"/><path d="M450 290 C400 300 360 300 290 300"/><path d="M450 290 C400 330 360 390 300 410"/>
+<path d="M450 290 C500 240 540 200 600 180"/><path d="M450 290 C510 320 550 380 610 400"/>
+</g>
+<rect x="370" y="268" width="160" height="44" rx="22" fill="#4a9fa1"/>
+<text x="450" y="295" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">Stěhování do bytu</text>
+<g font-size="12" font-weight="700" fill="#1f2a37">
+<rect x="206" y="162" width="104" height="34" rx="9" fill="#fff" stroke="#d7dde3"/><text x="218" y="184">Výběr bytu</text>
+<rect x="206" y="284" width="96" height="34" rx="9" fill="#fff" stroke="#d7dde3"/><text x="218" y="306">Příprava</text>
+<rect x="206" y="394" width="104" height="34" rx="9" fill="#fff" stroke="#d7dde3"/><text x="218" y="416">Rozpočet</text>
+<rect x="596" y="162" width="104" height="34" rx="9" fill="#fff" stroke="#d7dde3"/><text x="608" y="184">Zabydlení</text>
+<rect x="600" y="384" width="128" height="34" rx="9" fill="#fff" stroke="#d7dde3"/><text x="612" y="406">Stěhovací den</text>
+</g>
+<g font-size="10" font-weight="700">
+<rect x="214" y="202" width="56" height="16" rx="8" fill="#dff3e4"/><text x="222" y="214" fill="#1d7a3a">Hotovo</text>
+<rect x="214" y="324" width="62" height="16" rx="8" fill="#fde7d6"/><text x="221" y="336" fill="#a4501a">Priorita 1</text>
+<rect x="608" y="424" width="58" height="16" rx="8" fill="#e5eefb"/><text x="616" y="436" fill="#2a5aa8">so 8:00</text>
+</g>
+<g transform="translate(560 226)"><rect width="128" height="30" rx="15" fill="#e2b23a"/><text x="14" y="19" font-size="11" font-weight="800" fill="#2b2826">AI: Rozděl na kroky</text></g>
+<path d="M90 490 H810 L780 516 H120Z" fill="url(#a)"/><rect x="400" y="490" width="100" height="7" rx="3" fill="#8f979c"/>
+</svg>
