@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Potvrzení e-mailu | Webdesignlab</title>
+<link rel="icon" href="/img/favicon.png">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+:root{--petrol:#4a9fa1;--petrol-d:#2f7476;--mustard:#e2b23a;--ink:#2b2826;--mute:#6a6460;--bg:#f7f5f1;--line:rgba(43,40,38,.1);--glass:rgba(255,255,255,.62)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:17px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1{font-family:"Josefin Sans",system-ui,sans-serif;line-height:1.1;margin:0 0 .5em;font-weight:700;font-size:clamp(30px,4.6vw,46px)}
+p{margin:0 0 1em}a{color:var(--petrol-d)}
+.wrap{width:min(1120px,100% - 40px);margin:0 auto}
+.top{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(247,245,241,.72);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
+.logo{font-family:"Josefin Sans",sans-serif;text-decoration:none;color:var(--ink);line-height:1;display:flex;flex-direction:column;gap:2px}
+.logo b{font-weight:400;font-size:22px;letter-spacing:.06em}.logo b i{font-style:normal;color:var(--petrol)}
+.logo span{display:flex;align-items:center;gap:6px;color:var(--petrol);font-size:15px;letter-spacing:.35em}
+.ldots{display:inline-flex;gap:4px;margin-left:auto}.ldots i{width:7px;height:7px;border-radius:50%;background:var(--mustard)}.ldots i+i{background:var(--ink)}.ldots i+i+i{background:var(--petrol)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:11px 22px;border-radius:999px;border:0;background:var(--mustard);color:var(--ink);text-decoration:none;cursor:pointer;font:inherit;font-weight:800;transition:transform .25s,box-shadow .25s,background .25s}
+.btn:hover{transform:translateY(-2px);background:#d4a32b;box-shadow:0 14px 28px -12px var(--mustard)}
+.btn.alt{background:transparent;border:1.5px solid var(--line)}
+.btn.alt:hover{border-color:var(--petrol);box-shadow:none;background:rgba(74,159,161,.08)}
+main{flex:1;position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;padding:clamp(40px,8vw,100px) 0}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.5;z-index:-1}
+.b1{width:420px;height:420px;background:var(--petrol);top:-60px;right:-100px}
+.b2{width:300px;height:300px;background:var(--mustard);bottom:0;left:-120px;opacity:.4}
+.card{width:min(620px,100% - 40px);padding:clamp(28px,5vw,46px);border-radius:28px;background:var(--glass);border:1px solid rgba(255,255,255,.75);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 24px 50px -30px rgba(43,40,38,.35);animation:in .7s cubic-bezier(.2,.8,.2,1)}
+@keyframes in{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.ico{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:28px;font-weight:800;margin-bottom:18px;background:rgba(74,159,161,.18);color:var(--petrol-d)}
+.ico.warn{background:rgba(226,178,58,.22);color:#7a5a08}
+.spin{width:28px;height:28px;border:3px solid rgba(74,159,161,.25);border-top-color:var(--petrol);border-radius:50%;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.mute{color:var(--mute)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+[hidden]{display:none!important}
+footer{padding:30px 0 40px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+:focus-visible{outline:3px solid var(--petrol);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.card,.spin{animation:none}.btn{transition:none}.btn:hover{transform:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+	<a class="logo" href="/" aria-label="Webdesign Lab"><b>WE<i>B</i>DESIGN</b><span>LAB <em class="ldots" aria-hidden="true"><i></i><i></i><i></i></em></span></a>
+	<a class="btn alt" href="/">← Zpět na web</a>
+</div></header>
+
+<main>
+	<div class="blob b1"></div><div class="blob b2"></div>
+	<div class="card" role="status" aria-live="polite">
+		<div data-stav="cekam">
+			<div class="ico"><span class="spin" aria-hidden="true"></span></div>
+			<h1>Potvrzuji e-mail…</h1>
+			<p class="mute">Chvilku strpení.</p>
+			<noscript><p>Pro potvrzení je potřeba zapnutý JavaScript. Případně mi napište na <a href="mailto:info@webdesignlab.cz">info@webdesignlab.cz</a>.</p></noscript>
+		</div>
+		<div data-stav="ok" hidden>
+			<div class="ico" aria-hidden="true">✓</div>
+			<h1>Hotovo, e-mail je potvrzený</h1>
+			<p>Odkaz ke stažení vám právě odchází do schránky. Kdyby nepřišel do pár minut, mrkněte do spamu nebo napište na <a href="mailto:info@webdesignlab.cz">info@webdesignlab.cz</a>.</p>
+			<div class="cta"><a class="btn" href="/demo/rezervace/">Zpět na ukázku pluginu</a><a class="btn alt" href="/">Na web Webdesignlab</a></div>
+		</div>
+		<div data-stav="vyprsel" hidden>
+			<div class="ico warn" aria-hidden="true">!</div>
+			<h1>Odkaz už vypršel</h1>
+			<p>Potvrzovací odkaz platí 3 dny. Zadejte prosím e-mail znovu a pošlu vám nový.</p>
+			<div class="cta"><a class="btn" href="/demo/rezervace/#stahnout">Poslat nový odkaz</a></div>
+		</div>
+		<div data-stav="neplatny" hidden>
+			<div class="ico warn" aria-hidden="true">!</div>
+			<h1>Tento odkaz nefunguje</h1>
+			<p>Možná se při kopírování zkrátil. Zkuste na odkaz kliknout přímo v e-mailu, nebo si o nový řekněte na stránce pluginu.</p>
+			<div class="cta"><a class="btn" href="/demo/rezervace/#stahnout">Poslat nový odkaz</a></div>
+		</div>
+		<div data-stav="chyba" hidden>
+			<div class="ico warn" aria-hidden="true">!</div>
+			<h1>Něco se nepovedlo</h1>
+			<p>Potvrzení se teď nepodařilo dokončit. Zkuste stránku za chvíli obnovit, nebo mi napište na <a href="mailto:info@webdesignlab.cz">info@webdesignlab.cz</a> a plugin vám pošlu.</p>
+		</div>
+	</div>
+</main>
+
+<footer><div class="wrap"><span>© Webdesignlab · Hana Kunzfeldová</span><a href="/">webdesignlab.cz</a></div></footer>
+
+<script>
+(function () {
+	function ukaz(s) {
+		document.querySelectorAll('[data-stav]').forEach(function (el) { el.hidden = el.getAttribute('data-stav') !== s; });
+	}
+	var t = new URLSearchParams(location.search).get('t');
+	if (!t) { ukaz('neplatny'); return; }
+	// Token z adresy hned schováme, ať nezůstane v historii a záložkách.
+	history.replaceState(null, '', location.pathname);
+	fetch('/stazeni.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ akce: 'potvrdit', t: t }) })
+		.then(function (r) { return r.json().catch(function () { return {}; }); })
+		.then(function (d) { ukaz(d && d.stav ? d.stav : 'chyba'); })
+		.catch(function () { ukaz('chyba'); });
+})();
+</script>
+</body>
+</html>
