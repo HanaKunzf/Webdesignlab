@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" font-family="Nunito Sans,Segoe UI,Arial,sans-serif">
+<rect width="900" height="600" fill="#fdf4dd"/>
+<rect x="110" y="70" width="680" height="460" rx="18" fill="#fff" stroke="#eadfbf"/>
+<text x="140" y="120" font-size="22" font-weight="800" fill="#2b2826">Kolik bude stát malování?</text>
+<g font-size="14" fill="#2b2826">
+<rect x="140" y="145" width="390" height="48" rx="10" fill="#f6f6f4" stroke="#e5e2da"/><text x="156" y="175">Obývák · bílá · 42 m²</text>
+<rect x="140" y="205" width="390" height="48" rx="10" fill="#f6f6f4" stroke="#e5e2da"/><text x="156" y="235">Ložnice · barevná · 35 m²</text>
+<rect x="140" y="265" width="390" height="48" rx="10" fill="#fff" stroke="#e2b23a" stroke-dasharray="6 5"/><text x="156" y="295" fill="#9a7a1f" font-weight="700">+ Přidat místnost</text>
+<rect x="140" y="335" width="22" height="22" rx="5" fill="#2f7476"/><path d="M145 346l4 4 8-8" stroke="#fff" stroke-width="2.5" fill="none"/><text x="172" y="352">Oprava prasklin</text>
+<rect x="140" y="370" width="22" height="22" rx="5" fill="#fff" stroke="#b9b4aa"/><text x="172" y="387">Vystěhování nábytku</text></g>
+<rect x="560" y="145" width="200" height="248" rx="16" fill="#2f7476"/>
+<text x="660" y="190" font-size="14" fill="#cfe6e6" text-anchor="middle">Orientační cena</text>
+<text x="660" y="236" font-size="34" font-weight="800" fill="#e2b23a" text-anchor="middle">6 150 Kč</text>
+<text x="660" y="266" font-size="13" fill="#cfe6e6" text-anchor="middle">± 10 %</text>
+<rect x="584" y="310" width="152" height="44" rx="22" fill="#e2b23a"/><text x="660" y="338" font-size="15" font-weight="800" fill="#2b2826" text-anchor="middle">Poslat poptávku</text>
+<g transform="translate(140 425)"><rect width="620" height="74" rx="12" fill="#f6f6f4"/><text x="20" y="32" font-size="14" font-weight="800" fill="#2b2826">Administrace</text><text x="20" y="54" font-size="13" fill="#5c5753">Ceny za m², příplatky, barvy a přijaté poptávky na jednom místě</text>
+<rect x="470" y="20" width="130" height="34" rx="17" fill="#2b2826"/><text x="535" y="42" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">3 nové poptávky</text></g>
+</svg>
