@@ -8,9 +8,8 @@ RewriteEngine On
 # Adresa bez www (jen hlavní doména, testovací subdoména zůstává)
 RewriteCond %{HTTP_HOST} ^www\.webdesignlab\.cz$ [NC]
 RewriteRule ^ https://webdesignlab.cz%{REQUEST_URI} [L,R=301]
-# Vždy HTTPS
-RewriteCond %{HTTPS} off
-RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+# Přesměrování na HTTPS řeší hosting (Webkitty má HTTPS ukončené před serverem,
+# proto tu pravidlo s %{HTTPS} není – způsobovalo nekonečné přesměrování).
 # Staré adresy WordPressu na úvod
 RewriteRule ^(feed|comments/feed|wp-admin|wp-login\.php|xmlrpc\.php|wp-json)(/.*)?$ / [L,R=301]
 # Skryté soubory a repozitář nikdy neservírovat
