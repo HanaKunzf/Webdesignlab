@@ -186,7 +186,7 @@ function data_pro_make($otazky, $v, $klient) {
     $txt = fn($s) => ['rich_text' => [['text' => ['content' => $s]]]];
     $jmeno = $v['firma'] !== '' ? $v['firma'] : ($klient['jmeno'] !== '' ? $klient['jmeno'] : $klient['email']);
     $p = [
-        'Brief' => ['title' => [['text' => ['content' => $jmeno . ' – ' . $otazky['typ']['volby'][$v['typ']]]]]],
+        'Brief' => ['title' => [['text' => ['content' => $jmeno . ' – ' . ['web' => 'Web', 'app' => 'Aplikace nebo nástroj', 'oboje' => 'Web i nástroj'][$v['typ']]]]]],
         'Stav' => ['status' => ['name' => 'Vyplněno']],
         'Vyplněno dne' => ['date' => ['start' => (new DateTime('now', new DateTimeZone('Europe/Prague')))->format('Y-m-d')]],
         'Co firma dělá' => $txt($v['co']),
@@ -374,7 +374,7 @@ footer{padding:24px 0;border-top:1px solid var(--soft);color:var(--mute);font-si
 <div class="wrap">
 <?php if ($stav === 'ok'): ?>
 <h1>Pojďme zjistit, co přesně potřebujete</h1>
-<p>Zabere to asi 5 minut a většinu jen naklikáte. Díky odpovědím půjdeme na hovoru rovnou k věci.</p>
+<p>Zabere to asi 5 minut a většinu jen naklikáte. Díky odpovědím půjdeme při hovoru rovnou k věci.</p>
 <ol class="kroky" hidden><?php foreach ($KROKY as $n): ?><li><?= h($n) ?></li><?php endforeach ?></ol>
 <form class="card" id="f" method="post" action="?k=<?= h(rawurlencode($k)) ?>" novalidate>
 <?php if ($hlaska !== ''): ?><p class="hl" role="alert"><?= h($hlaska) ?></p><?php endif ?>
