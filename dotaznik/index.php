@@ -6,10 +6,12 @@
 //   podpis = HMAC-SHA256("dotaznik." + obsah), klíčem je kód webhooku Obchodníka z ~/wdl-config.php (zná ho jen web a Make)
 // Bez platného odkazu se formulář vůbec nevykreslí, takže ho robot nemá jak najít ani odeslat.
 //
-// Odpovědi jdou do Make (adresa webhooku je v ~/wdl-dotaznik/webhook.txt) a vždy i e-mailem na info@.
+// Odpovědi jdou do Make (adresa webhooku je v souboru ~/wdl-dotaznik.txt, mimo public_html) a vždy i e-mailem na info@.
 // Každý odkaz jde odeslat jen jednou. Soubor neupravujte v TextEditu ani Wordu (rozbije uvozovky).
 
 const EMAIL = 'info@webdesignlab.cz';
+// Z mail@ proto, že třídění e-mailů v Make tuhle adresu přeskakuje. Jinak by vyplněný dotazník zpracovalo jako novou poptávku.
+const OD_EMAIL = 'mail@webdesignlab.cz';
 
 header('Content-Type: text/html; charset=utf-8');
 header('X-Robots-Tag: noindex, nofollow');
@@ -230,7 +232,7 @@ if ($stav === 'ok' && $znacka !== '' && is_file($znacka)) {
         $stav = 'hotovo'; // druhé kliknutí ve stejnou chvíli
     } else {
         [$data, $text] = data_pro_make($OTAZKY, $v, $klient);
-        $wf = $domu . '/wdl-dotaznik/webhook.txt';
+        $wf = $domu . '/wdl-dotaznik.txt';
         $url = is_file($wf) ? trim((string) file_get_contents($wf)) : '';
         $vNotionu = strpos($url, 'https://hook.') === 0 && posli_webhook($url, $data);
         $telo = 'Klient: ' . $klient['jmeno'] . ' <' . $klient['email'] . ">\n"
@@ -238,7 +240,7 @@ if ($stav === 'ok' && $znacka !== '' && is_file($znacka)) {
             . "\n" . $text;
         $mail = @mail(EMAIL, '=?UTF-8?B?' . base64_encode('Vyplněný dotazník: ' . mb_substr($data['nazev'], 0, 60)) . '?=',
             chunk_split(base64_encode($telo)),
-            'From: ' . EMAIL . "\r\nReply-To: " . $klient['email'] . "\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64");
+            'From: ' . OD_EMAIL . "\r\nReply-To: " . $klient['email'] . "\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64");
         if ($vNotionu || $mail) {
             $stav = 'dekuji';
         } else {
