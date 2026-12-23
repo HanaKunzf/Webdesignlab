@@ -373,7 +373,26 @@ input[type=text]:hover,textarea:hover{border-color:var(--teal2)}
 .ico{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;font-size:28px;font-weight:800;background:var(--mus);color:#2b2826;margin-bottom:18px}
 footer{padding:24px 0;border-top:1px solid var(--soft);color:var(--mute);font-size:15px}
 .kopie{margin-top:24px}.kopie dl{margin:0}.kopie dl div{padding:12px 0;border-top:1px solid var(--soft)}.kopie dt{font-weight:800}.kopie dd{margin:2px 0 0;overflow-wrap:anywhere}
-@media print{:root{color-scheme:light}body{background:#fff;font-size:11pt}header,footer,.blob,#prog,.card:not(.kopie){display:none}main{padding:0;overflow:visible}.wrap{width:100%}.kopie{margin:0;padding:0;border:0;background:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}.kopie dl div{break-inside:avoid}}
+.tisk{width:100%;border-collapse:collapse}.tisk td{padding:0}.jen-tisk{display:none}
+/* PDF: vlastní okraje (@page 0 skryje i záhlaví prohlížeče), hlavička a patička na každé straně */
+@page{size:A4;margin:0}
+@media print{
+:root{color-scheme:light}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{display:block;background:#f7f5f1;font-size:10.5pt;line-height:1.5}
+body>header,body>footer,.blob,#prog,.card:not(.kopie){display:none}
+main{padding:0;overflow:visible;isolation:auto}.wrap{width:100%}
+.kopie{margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+div.jen-tisk{display:block}thead.jen-tisk{display:table-header-group}tfoot.jen-tisk{display:table-footer-group}
+.tisk{position:relative;z-index:1}.tisk>tbody>tr>td{padding:0 18mm}
+.t-pozadi{position:fixed;inset:0;background:radial-gradient(circle at 100% 0,#4a9fa159,#4a9fa100 85mm),radial-gradient(circle at 0 78%,#e2b23a3d,#e2b23a00 70mm),#f7f5f1}
+.t-hlava{display:flex;justify-content:space-between;align-items:center;padding:11mm 18mm 6mm}.t-hlava .logo b{font-size:20pt}.t-hlava .logo span{font-size:13pt}
+.t-misto{height:25mm}
+.t-pata{position:fixed;z-index:2;left:18mm;right:18mm;bottom:9mm;padding-top:3.5mm;border-top:3px solid var(--teal);display:flex!important;justify-content:space-between;gap:8mm;font-size:9pt;line-height:1.45}
+.t-pata b{font-size:10pt}.t-pata div+div{text-align:right}.t-pata a{color:var(--teal);text-decoration:none;font-weight:700}
+.kopie h2{font-size:25pt;margin-bottom:.15em}.kopie .mute{font-size:10.5pt;margin-bottom:4mm}
+.kopie dl div{break-inside:avoid;margin-bottom:1.7mm;padding:2mm 5mm;background:#ffffffd9;border:1px solid var(--soft);border-left:3px solid var(--mus);border-radius:3.5mm}
+.kopie dt{color:var(--teal)}
+}
 @media(max-width:520px){.kroky{font-size:13px}.nav .btn{flex:1 1 auto}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.btn:hover,.chips label:hover{transform:none}}
 </style>
@@ -412,9 +431,16 @@ $txt = [
 <p>Hana Kunzfeldová<br><a href="mailto:<?= EMAIL ?>"><?= EMAIL ?></a>, +420 774 635 599</p>
 <div class="nav"><a class="btn b1" href="<?= $stav === 'neplatny' ? '/#kontakt' : '/' ?>"><?= $stav === 'neplatny' ? 'Poslat poptávku' : 'Na web Webdesignlab' ?></a><?php if ($stav === 'dekuji' && $text !== ''): ?><button class="btn b2" type="button" id="pdf" hidden>Uložit odpovědi do PDF</button><?php endif ?></div></div>
 <?php if ($stav === 'dekuji' && $text !== ''): ?>
-<section class="card kopie"><h2>Vaše odpovědi</h2>
+<section class="card kopie">
+<div class="jen-tisk t-pozadi"></div>
+<table class="tisk" role="presentation">
+<thead class="jen-tisk"><tr><td><div class="t-hlava"><a class="logo" href="/" aria-label="Webdesign Lab"><b>WE<i>B</i>DESIGN</b><span>LAB <em class="dots" aria-hidden="true"><i></i><i></i><i></i></em></span></a></div></td></tr></thead>
+<tfoot class="jen-tisk"><tr><td><div class="t-misto"></div></td></tr></tfoot>
+<tbody><tr><td><h2>Vaše odpovědi</h2>
 <p class="mute"><?= h($data['nazev']) ?>, <?= (new DateTime('now', new DateTimeZone('Europe/Prague')))->format('j. n. Y') ?></p>
 <dl><?php foreach ($OTAZKY as $id => $o) { $a = odpoved_textem($o, $v[$id]); if ($a !== '') { echo '<div><dt>' . h($o['q']) . '</dt><dd>' . nl2br(h($a)) . "</dd></div>\n"; } } ?></dl>
+</td></tr></tbody></table>
+<div class="jen-tisk t-pata"><div><b>Hana Kunzfeldová</b><br>IČ 73119521 · Luční 174, 267 01 Králův Dvůr</div><div><a href="mailto:<?= EMAIL ?>"><?= EMAIL ?></a> · +420 774 635 599<br><a href="https://webdesignlab.cz/">webdesignlab.cz</a></div></div>
 </section>
 <?php endif ?>
 <?php endif ?>
