@@ -121,6 +121,11 @@ function webhook_dotazniku($klic) {
     return (string) openssl_decrypt(substr($b, 28), 'aes-256-gcm', hash('sha256', 'dotaznik-webhook.' . $klic, true), OPENSSL_RAW_DATA, substr($b, 0, 12), substr($b, 12, 16));
 }
 
+function posli_mail($komu, $predmet, $telo, $odpoved) {
+    return @mail($komu, '=?UTF-8?B?' . base64_encode($predmet) . '?=', chunk_split(base64_encode($telo)),
+        'From: ' . OD_EMAIL . "\r\nReply-To: " . $odpoved . "\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64");
+}
+
 function posli_webhook($url, $data) {
     $json = json_encode($data, JSON_UNESCAPED_UNICODE);
     if (function_exists('curl_init')) {
@@ -235,6 +240,8 @@ $k = is_string($k) ? $k : '';
 $v = [];
 $chyby = [];
 $hlaska = '';
+$kopie = false;
+$text = '';
 $sl = $stav === 'ok' ? slozka($domu) : '';
 $znacka = $sl !== '' ? $sl . '/odeslano_' . hash('sha256', $k) : '';
 
@@ -258,11 +265,14 @@ if ($stav === 'ok' && $znacka !== '' && is_file($znacka)) {
         $telo = 'Klient: ' . $klient['jmeno'] . ' <' . $klient['email'] . ">\n"
             . ($vNotionu ? "Odpovědi jsou předané do Notionu (Briefy, stav Vyplněno).\n" : "POZOR: do Notionu se odpovědi nepředaly, založte brief ručně.\n")
             . "\n" . $text;
-        $mail = @mail(EMAIL, '=?UTF-8?B?' . base64_encode('Vyplněný dotazník: ' . mb_substr($data['nazev'], 0, 60)) . '?=',
-            chunk_split(base64_encode($telo)),
-            'From: ' . OD_EMAIL . "\r\nReply-To: " . $klient['email'] . "\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64");
+        $mail = posli_mail(EMAIL, 'Vyplněný dotazník: ' . mb_substr($data['nazev'], 0, 60), $telo, $klient['email']);
         if ($vNotionu || $mail) {
             $stav = 'dekuji';
+            // Adresa je z podepsaného odkazu, takže kopii nejde nechat poslat někomu cizímu.
+            $kopie = posli_mail($klient['email'], 'Kopie vašich odpovědí z dotazníku',
+                "Dobrý den,\n\nděkuji za vyplnění dotazníku. Odpovědi si projdu a do 2 pracovních dnů se vám ozvu. Tady máte jejich kopii.\n\n"
+                . "Chcete něco doplnit nebo změnit? Stačí odpovědět na tento e-mail.\n\nHana Kunzfeldová\nWebdesignlab.cz\n+420 774 635 599\n\n"
+                . "----------\n\n" . $text, EMAIL);
         } else {
             if ($znacka !== '') {
                 @unlink($znacka);
@@ -308,7 +318,7 @@ function pole($id, $o, $v, $chyby) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Dotazník | Webdesignlab.cz</title>
+<title><?= $text !== '' && $stav === 'dekuji' ? 'Odpovědi z dotazníku – ' . h($data['nazev']) : 'Dotazník | Webdesignlab.cz' ?></title>
 <link rel="icon" href="/img/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <meta name="theme-color" content="#2f7476">
@@ -362,7 +372,9 @@ input[type=text]:hover,textarea:hover{border-color:var(--teal2)}
 .past{position:absolute;left:-9999px}
 .ico{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;font-size:28px;font-weight:800;background:var(--mus);color:#2b2826;margin-bottom:18px}
 footer{padding:24px 0;border-top:1px solid var(--soft);color:var(--mute);font-size:15px}
-@media(max-width:520px){.kroky{font-size:13px}.nav .btn{flex:1}}
+.kopie{margin-top:24px}.kopie dl{margin:0}.kopie dl div{padding:12px 0;border-top:1px solid var(--soft)}.kopie dt{font-weight:800}.kopie dd{margin:2px 0 0;overflow-wrap:anywhere}
+@media print{:root{color-scheme:light}body{background:#fff;font-size:11pt}header,footer,.blob,#prog,.card:not(.kopie){display:none}main{padding:0;overflow:visible}.wrap{width:100%}.kopie{margin:0;padding:0;border:0;background:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}.kopie dl div{break-inside:avoid}}
+@media(max-width:520px){.kroky{font-size:13px}.nav .btn{flex:1 1 auto}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.btn:hover,.chips label:hover{transform:none}}
 </style>
 </head>
@@ -385,7 +397,7 @@ footer{padding:24px 0;border-top:1px solid var(--soft);color:var(--mute);font-si
 <?php foreach ($OTAZKY as $id => $o) { if ($o['krok'] === $i) { pole($id, $o, $v, $chyby); echo "\n"; } } ?>
 </section>
 <?php endforeach ?>
-<p class="mute">Odpovědi použiji jen k přípravě nabídky. Zpracovat mi je pomáhají Make, Notion a AI Claude, podrobnosti jsou v <a href="/ochrana-osobnich-udaju/" target="_blank" rel="noopener">zásadách ochrany osobních údajů</a>.</p>
+<p class="mute">Po odeslání vám přijde kopie odpovědí na e-mail. Odpovědi použiji jen k přípravě nabídky. Zpracovat mi je pomáhají Make, Notion a AI Claude, podrobnosti jsou v <a href="/ochrana-osobnich-udaju/" target="_blank" rel="noopener">zásadách ochrany osobních údajů</a>.</p>
 <div class="nav"><button class="btn b2" type="button" id="zpet" hidden>Zpět</button><button class="btn b1" type="button" id="dal" hidden>Pokračovat</button><button class="btn b1" type="submit" id="odeslat">Odeslat odpovědi</button></div>
 </form>
 <?php else:
@@ -396,8 +408,15 @@ $txt = [
     'neplatny' => ['!', 'Dotazník se otevírá jen přes osobní odkaz', 'Posílám ho e-mailem po poptávce. Pokud ho máte a stejně nefunguje, zkuste na něj kliknout přímo v e-mailu, nebo mi napište.'],
 ][$stav]; ?>
 <div class="card" role="status"><div class="ico" aria-hidden="true"><?= $txt[0] ?></div><h1><?= h($txt[1]) ?></h1><p><?= h($txt[2]) ?></p>
+<?php if ($kopie): ?><p>Kopii odpovědí jsem vám poslala na <?= h($klient['email']) ?>. Kdyby nedorazila, podívejte se do spamu.</p><?php endif ?>
 <p>Hana Kunzfeldová<br><a href="mailto:<?= EMAIL ?>"><?= EMAIL ?></a>, +420 774 635 599</p>
-<div class="nav"><a class="btn b1" href="<?= $stav === 'neplatny' ? '/#kontakt' : '/' ?>"><?= $stav === 'neplatny' ? 'Poslat poptávku' : 'Na web Webdesignlab' ?></a></div></div>
+<div class="nav"><a class="btn b1" href="<?= $stav === 'neplatny' ? '/#kontakt' : '/' ?>"><?= $stav === 'neplatny' ? 'Poslat poptávku' : 'Na web Webdesignlab' ?></a><?php if ($stav === 'dekuji' && $text !== ''): ?><button class="btn b2" type="button" id="pdf" hidden>Uložit odpovědi do PDF</button><?php endif ?></div></div>
+<?php if ($stav === 'dekuji' && $text !== ''): ?>
+<section class="card kopie"><h2>Vaše odpovědi</h2>
+<p class="mute"><?= h($data['nazev']) ?>, <?= (new DateTime('now', new DateTimeZone('Europe/Prague')))->format('j. n. Y') ?></p>
+<dl><?php foreach ($OTAZKY as $id => $o) { $a = odpoved_textem($o, $v[$id]); if ($a !== '') { echo '<div><dt>' . h($o['q']) . '</dt><dd>' . nl2br(h($a)) . "</dd></div>\n"; } } ?></dl>
+</section>
+<?php endif ?>
 <?php endif ?>
 </div>
 </main>
@@ -409,7 +428,8 @@ $txt = [
 		addEventListener('scroll', function () { requestAnimationFrame(function () { bl.forEach(function (b) { b.style.transform = 'translateY(' + scrollY * b.dataset.s + 'px)'; }); }); }, { passive: true });
 	}
 	var K = 'wdl-dotaznik:' + <?= json_encode(substr(hash('sha256', $k), 0, 16)) ?>;
-	var f = document.getElementById('f');
+	var f = document.getElementById('f'), pdf = document.getElementById('pdf');
+	if (pdf && window.print) { pdf.hidden = false; pdf.onclick = function () { print(); }; } // v okně tisku se zvolí Uložit jako PDF
 	if (!f) { <?= $stav === 'dekuji' ? 'try { localStorage.removeItem(K); } catch (e) {}' : '' ?> return; }
 
 	var kroky = [].slice.call(f.querySelectorAll('.krok')), li = document.querySelectorAll('.kroky li');
