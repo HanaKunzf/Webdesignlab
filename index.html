@@ -327,6 +327,7 @@ nav{background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur
 <footer class="band" style="padding-block:32px"><div class="in">
 <span>Hana Kunzfeldová · IČ 73119521 · Luční 174, 267 01 Králův Dvůr</span>
 <span>info@webdesignlab.cz · +420 774 635 599</span>
+<span><a href="https://www.instagram.com/webdesignlab.cz/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/101742633011117" target="_blank" rel="noopener">Facebook</a></span>
 <span><a href="/obchodni-podminky/">Obchodní podmínky</a> · <a href="/ochrana-osobnich-udaju/">Ochrana osobních údajů</a> · <a href="/cookies/">Cookies</a> · <button class="lk" id="ckopen" type="button">Nastavení cookies</button></span>
 </div></footer>
 
@@ -343,7 +344,7 @@ document.getElementById('steps').innerHTML=steps.map(a=>`<li><b>${e(a[0])}</b><s
 document.getElementById('qa').innerHTML=qa.map(a=>`<details><summary>${e(a[0])}</summary><p>${e(a[1])}</p></details>`).join('');
 document.getElementById('f').addEventListener('submit',async ev=>{ev.preventDefault();const f=ev.target,out=document.getElementById('sent'),btn=f.querySelector('button');btn.disabled=true;out.textContent='Odesílám…';
 const d=Object.fromEntries(new FormData(f));try{const r=await fetch('/kontakt.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});const j=await r.json().catch(()=>({}));
-if(r.ok&&j.ok){out.textContent='Děkuji, poptávka dorazila. Ozvu se do 2 pracovních dnů.';f.reset()}else out.textContent=j.chyba||'Odeslání se nepovedlo. Napište mi prosím na info@webdesignlab.cz.'}catch(e){out.textContent='Odeslání se nepovedlo. Napište mi prosím na info@webdesignlab.cz.'}btn.disabled=false});
+if(r.ok&&j.ok){out.innerHTML='Děkuji, poptávka dorazila. Ozvu se do 2 pracovních dnů. Ukázky práce a novinky najdete i na <a href="https://www.instagram.com/webdesignlab.cz/" target="_blank" rel="noopener">Instagramu</a> a <a href="https://www.facebook.com/101742633011117" target="_blank" rel="noopener">Facebooku</a>.';f.reset()}else out.textContent=j.chyba||'Odeslání se nepovedlo. Napište mi prosím na info@webdesignlab.cz.'}catch(e){out.textContent='Odeslání se nepovedlo. Napište mi prosím na info@webdesignlab.cz.'}btn.disabled=false});
 }
 </script>
 <div id="ck" role="dialog" aria-label="Nastavení cookies" hidden>
