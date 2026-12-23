@@ -6,12 +6,15 @@
 //   podpis = HMAC-SHA256("dotaznik." + obsah), klíčem je kód webhooku Obchodníka z ~/wdl-config.php (zná ho jen web a Make)
 // Bez platného odkazu se formulář vůbec nevykreslí, takže ho robot nemá jak najít ani odeslat.
 //
-// Odpovědi jdou do Make (adresa webhooku je v souboru ~/wdl-dotaznik.txt, mimo public_html) a vždy i e-mailem na info@.
+// Odpovědi jdou do Make (adresa webhooku je níže zašifrovaná, repozitář je veřejný) a vždy i e-mailem na info@.
 // Každý odkaz jde odeslat jen jednou. Soubor neupravujte v TextEditu ani Wordu (rozbije uvozovky).
 
 const EMAIL = 'info@webdesignlab.cz';
 // Z mail@ proto, že třídění e-mailů v Make tuhle adresu přeskakuje. Jinak by vyplněný dotazník zpracovalo jako novou poptávku.
 const OD_EMAIL = 'mail@webdesignlab.cz';
+// Adresa webhooku scénáře „Dotazník pro klienty → Brief“, AES-256-GCM, klíč z ~/wdl-config.php (viz webhook_dotazniku).
+// Když se změní webhook Obchodníka nebo tohoto scénáře, je potřeba hodnotu zašifrovat znovu.
+const WEBHOOK_SIFRA = 'v0Tjh+HhiHCAi/rfatLqUy7dh89gcHab3A7yqZ2rn/msvI1xhJqwSH4Sj+qqSCxkJEbkS4zjo3S1jKjZiFz+dzQmhVCrjXX3uMlOrDshzu8HINYmw4Y=';
 
 header('Content-Type: text/html; charset=utf-8');
 header('X-Robots-Tag: noindex, nofollow');
@@ -108,6 +111,14 @@ function slozka($domu) {
         }
     }
     return '';
+}
+
+function webhook_dotazniku($klic) {
+    if (!function_exists('openssl_decrypt')) {
+        return ''; // odpovědi pak přijdou aspoň e-mailem
+    }
+    $b = base64_decode(WEBHOOK_SIFRA);
+    return (string) openssl_decrypt(substr($b, 28), 'aes-256-gcm', hash('sha256', 'dotaznik-webhook.' . $klic, true), OPENSSL_RAW_DATA, substr($b, 0, 12), substr($b, 12, 16));
 }
 
 function posli_webhook($url, $data) {
@@ -242,8 +253,7 @@ if ($stav === 'ok' && $znacka !== '' && is_file($znacka)) {
         $stav = 'hotovo'; // druhé kliknutí ve stejnou chvíli
     } else {
         [$data, $text] = data_pro_make($OTAZKY, $v, $klient);
-        $wf = $domu . '/wdl-dotaznik.txt';
-        $url = is_file($wf) ? trim((string) file_get_contents($wf)) : '';
+        $url = webhook_dotazniku(klic($domu));
         $vNotionu = strpos($url, 'https://hook.') === 0 && posli_webhook($url, $data);
         $telo = 'Klient: ' . $klient['jmeno'] . ' <' . $klient['email'] . ">\n"
             . ($vNotionu ? "Odpovědi jsou předané do Notionu (Briefy, stav Vyplněno).\n" : "POZOR: do Notionu se odpovědi nepředaly, založte brief ručně.\n")
