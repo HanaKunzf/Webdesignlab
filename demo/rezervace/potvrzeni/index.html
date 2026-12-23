@@ -98,7 +98,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 	history.replaceState(null, '', location.pathname);
 	fetch('/stazeni.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ akce: 'potvrdit', t: t }) })
 		.then(function (r) { return r.json().catch(function () { return {}; }); })
-		.then(function (d) { ukaz(d && d.stav ? d.stav : 'chyba'); })
+		.then(function (d) {
+			// Odkazy zpět vedou na stránku pluginu, o který si člověk řekl.
+			if (d && /^\/demo\/[a-z-]+\/$/.test(d.stranka || '')) {
+				document.querySelectorAll('a[href^="/demo/rezervace/"]').forEach(function (a) { a.href = a.getAttribute('href').replace('/demo/rezervace/', d.stranka); });
+			}
+			ukaz(d && d.stav ? d.stav : 'chyba');
+		})
 		.catch(function () { ukaz('chyba'); });
 })();
 </script>

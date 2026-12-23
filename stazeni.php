@@ -1,5 +1,5 @@
 <?php
-// Stažení pluginu WDL Rezervace: vlastní potvrzení e-mailu (double opt-in) v češtině.
+// Stažení pluginů (WDL Rezervace, WDL Ke stažení): vlastní potvrzení e-mailu (double opt-in) v češtině.
 //
 // 1) Formulář na /demo/rezervace/ pošle akce=zadost -> sem přijde e-mail s podepsaným odkazem (platí 3 dny).
 // 2) Odkaz vede na /demo/rezervace/potvrzeni/?t=..., stránka pošle akce=potvrdit.
@@ -19,6 +19,27 @@ const ML_API     = 'https://connect.mailerlite.com/api/subscribers';
 const ML_SKUPINA = '207551850464937719';
 const PLATNOST   = 259200; // 3 dny
 const STRANKA    = 'https://webdesignlab.cz/demo/rezervace/potvrzeni/';
+
+// Produkty ke stažení. Bez parametru „produkt“ jde o Rezervace (původní chování).
+// Skupinu pro Ke stažení lze zadat i v ~/wdl-config.php: 'skupina_ke_stazeni' => '...'.
+// Dokud skupina chybí, formulář Ke stažení slušně odmítne.
+const PRODUKTY = [
+    'rezervace'  => ['nazev' => 'rezervační plugin WDL Rezervace', 'skupina' => ML_SKUPINA, 'stranka' => '/demo/rezervace/'],
+    // Skupina „Plugin Ke stažení – stažení“ = 207643086645364716. Zapne se po vydání pluginu: sem místo '' (nebo 'skupina_ke_stazeni' v ~/wdl-config.php).
+    'ke-stazeni' => ['nazev' => 'plugin WDL Ke stažení', 'skupina' => '', 'stranka' => '/demo/ke-stazeni/'],
+];
+
+function produkt($klic) {
+    $klic = isset(PRODUKTY[$klic]) ? $klic : 'rezervace';
+    $p = PRODUKTY[$klic];
+    if ($p['skupina'] === '') {
+        $cfg = @include dirname(__DIR__) . '/wdl-config.php';
+        $k = 'skupina_' . str_replace('-', '_', $klic);
+        $p['skupina'] = is_array($cfg) && !empty($cfg[$k]) ? (string) $cfg[$k] : '';
+    }
+    $p['klic'] = $klic;
+    return $p;
+}
 
 header('Content-Type: application/json; charset=utf-8');
 header('X-Robots-Tag: noindex');
@@ -123,7 +144,7 @@ function http_post($url, $telo, $hlavicky) {
     return [$kod, (string) $out];
 }
 
-function zapis_mailerlite($email, $jmeno, $novinky, $potvrzeno, $ip) {
+function zapis_mailerlite($email, $jmeno, $novinky, $potvrzeno, $ip, $skupina = ML_SKUPINA) {
     $cfg = @include dirname(__DIR__) . '/wdl-config.php';
     $token = is_array($cfg) && !empty($cfg['mailerlite_token']) ? (string) $cfg['mailerlite_token'] : '';
     if ($token === '') {
@@ -135,13 +156,16 @@ function zapis_mailerlite($email, $jmeno, $novinky, $potvrzeno, $ip) {
         $telo = json_encode([
             'email'        => $email,
             'fields'       => ['name' => $jmeno, 'novinky_k_pluginu' => $novinky ? 'ano' : '', 'potvrzeno' => $potvrzeno],
-            'groups'       => [ML_SKUPINA],
+            'groups'       => [$skupina],
             'status'       => 'active',
             'opted_in_at'  => gmdate('Y-m-d H:i:s'),
             'optin_ip'     => $ip,
         ], JSON_UNESCAPED_UNICODE);
         [$kod] = http_post(ML_API, $telo, ['Content-Type: application/json', 'Accept: application/json', 'Authorization: Bearer ' . $token]);
         return $kod >= 200 && $kod < 300;
+    }
+    if ($skupina !== ML_SKUPINA) {
+        return false; // vložený formulář patří jen ke skupině Rezervací
     }
     // Bez klíče: vložený formulář MailerLite (v jeho nastavení musí být double opt-in VYPNUTÝ, potvrzení dělá tento skript).
     $telo = http_build_query([
@@ -170,8 +194,9 @@ function posli_mail($komu, $predmet, $html, $text) {
     return @mail($komu, '=?UTF-8?B?' . base64_encode($predmet) . '?=', $telo, $hlav, '-f' . OD_EMAIL);
 }
 
-function potvrzovaci_email($odkaz) {
+function potvrzovaci_email($odkaz, $nazev = 'rezervační plugin WDL Rezervace') {
     $o = htmlspecialchars($odkaz, ENT_QUOTES, 'UTF-8');
+    $n = htmlspecialchars($nazev, ENT_QUOTES, 'UTF-8');
     $html = <<<HTML
 <!DOCTYPE html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Potvrďte e-mail</title></head>
 <body style="margin:0;padding:0;background:#f7f5f1;">
@@ -184,7 +209,7 @@ function potvrzovaci_email($odkaz) {
 <tr><td style="padding:20px 36px 8px;font-family:'Josefin Sans',Arial,sans-serif;color:#2b2826;font-size:26px;font-weight:700;line-height:1.2;">Potvrďte prosím e-mail</td></tr>
 <tr><td style="padding:8px 36px 0;font-family:'Nunito Sans',Arial,sans-serif;color:#2b2826;font-size:16px;line-height:1.6;">
 <p style="margin:0 0 14px;">Dobrý den,</p>
-<p style="margin:0 0 22px;">děkuji za zájem o rezervační plugin WDL Rezervace. Klikněte prosím na tlačítko níže. Tím potvrdíte e-mail a hned potom vám pošlu odkaz ke stažení.</p>
+<p style="margin:0 0 22px;">děkuji za zájem o $n. Klikněte prosím na tlačítko níže. Tím potvrdíte e-mail a hned potom vám pošlu odkaz ke stažení.</p>
 </td></tr>
 <tr><td style="padding:0 36px 26px;" align="left">
 <a href="$o" style="display:inline-block;background:#e2b23a;color:#2b2826;font-family:'Nunito Sans',Arial,sans-serif;font-weight:800;font-size:16px;text-decoration:none;padding:14px 26px;border-radius:24px;">Potvrdit a poslat plugin</a>
@@ -198,7 +223,7 @@ function potvrzovaci_email($odkaz) {
 </td></tr></table>
 </body></html>
 HTML;
-    $text = "Dobrý den,\n\nděkuji za zájem o rezervační plugin WDL Rezervace. Kliknutím na odkaz níže potvrdíte e-mail a hned potom vám pošlu odkaz ke stažení:\n\n$odkaz\n\nOdkaz platí 3 dny. O plugin jste nežádali? Pak tento e-mail ignorujte, nic dalšího vám nepřijde.\n\nHana Kunzfeldová\nWebdesignlab · webdesignlab.cz\n";
+    $text = "Dobrý den,\n\nděkuji za zájem o $nazev. Kliknutím na odkaz níže potvrdíte e-mail a hned potom vám pošlu odkaz ke stažení:\n\n$odkaz\n\nOdkaz platí 3 dny. O plugin jste nežádali? Pak tento e-mail ignorujte, nic dalšího vám nepřijde.\n\nHana Kunzfeldová\nWebdesignlab · webdesignlab.cz\n";
     return [$html, $text];
 }
 
@@ -232,8 +257,12 @@ if ($akce === 'zadost') {
         // Neprozrazujeme, že adresa už žádala; jen se další e-mail nepošle.
         odpoved(200, ['ok' => true]);
     }
-    $token = podepis(['e' => $email, 'n' => $jmeno, 'w' => $novinky ? 1 : 0, 't' => time(), 'i' => $ip]);
-    [$html, $text] = potvrzovaci_email(STRANKA . '?t=' . rawurlencode($token));
+    $pr = produkt((string) ($vstup['produkt'] ?? ''));
+    if ($pr['skupina'] === '') {
+        odpoved(503, ['ok' => false, 'chyba' => 'Stahování spouštím během pár dní. Zatím mi prosím napište na ' . OD_EMAIL . '.']);
+    }
+    $token = podepis(['e' => $email, 'n' => $jmeno, 'w' => $novinky ? 1 : 0, 't' => time(), 'i' => $ip, 'p' => $pr['klic']]);
+    [$html, $text] = potvrzovaci_email(STRANKA . '?t=' . rawurlencode($token), $pr['nazev']);
     if (!posli_mail($email, 'Potvrďte prosím e-mail a stáhněte si plugin', $html, $text)) {
         odpoved(502, ['ok' => false, 'chyba' => 'E-mail se nepodařilo odeslat. Napište mi prosím na ' . OD_EMAIL . '.']);
     }
@@ -249,10 +278,11 @@ if ($akce === 'potvrdit') {
         odpoved(400, ['ok' => false, 'stav' => 'neplatny']);
     }
     if ((int) ($d['t'] ?? 0) < time() - PLATNOST) {
-        odpoved(410, ['ok' => false, 'stav' => 'vyprsel']);
+        odpoved(410, ['ok' => false, 'stav' => 'vyprsel', 'stranka' => produkt((string) ($d['p'] ?? ''))['stranka']]);
     }
     $potvrzeno = gmdate('Y-m-d H:i:s') . ' UTC';
-    $ok = zapis_mailerlite($d['e'], (string) ($d['n'] ?? ''), !empty($d['w']), $potvrzeno, $ip);
+    $pr = produkt((string) ($d['p'] ?? ''));
+    $ok = $pr['skupina'] !== '' && zapis_mailerlite($d['e'], (string) ($d['n'] ?? ''), !empty($d['w']), $potvrzeno, $ip, $pr['skupina']);
 
     // Záznam potvrzení (doklad souhlasu): kdy požádal, kdy potvrdil, z jaké IP, souhlas s novinkami, výsledek zápisu.
     $csv = slozka() . '/potvrzeni.csv';
@@ -262,17 +292,17 @@ if ($akce === 'potvrdit') {
         if ($novy) {
             fputcsv($fh, ['zadost_utc', 'potvrzeno_utc', 'email', 'jmeno', 'novinky', 'ip_zadosti', 'ip_potvrzeni', 'mailerlite']);
         }
-        fputcsv($fh, [gmdate('Y-m-d H:i:s', (int) $d['t']), $potvrzeno, $d['e'], $d['n'] ?? '', !empty($d['w']) ? 'ano' : 'ne', $d['i'] ?? '', $ip, $ok ? 'ok' : 'CHYBA']);
+        fputcsv($fh, [gmdate('Y-m-d H:i:s', (int) $d['t']), $potvrzeno, $d['e'], $d['n'] ?? '', !empty($d['w']) ? 'ano' : 'ne', $d['i'] ?? '', $ip, $ok ? 'ok' : 'CHYBA', $pr['klic']]);
         fclose($fh);
     }
 
     if (!$ok) {
         // Záloha: dát vědět Hani, ať plugin pošle ručně.
         @mail(OD_EMAIL, '=?UTF-8?B?' . base64_encode('Stažení pluginu: zápis do MailerLite selhal') . '?=',
-            "Potvrzený e-mail se nepodařilo zapsat do MailerLite, pošlete prosím odkaz ke stažení ručně:\n\n" . $d['e'] . "\nNovinky: " . (!empty($d['w']) ? 'ano' : 'ne') . "\n",
+            "Potvrzený e-mail se nepodařilo zapsat do MailerLite, pošlete prosím odkaz ke stažení ručně (" . $pr['nazev'] . "):\n\n" . $d['e'] . "\nNovinky: " . (!empty($d['w']) ? 'ano' : 'ne') . "\n",
             "From: " . OD_EMAIL . "\r\nContent-Type: text/plain; charset=UTF-8\r\n");
     }
-    odpoved(200, ['ok' => true, 'stav' => 'ok']);
+    odpoved(200, ['ok' => true, 'stav' => 'ok', 'stranka' => $pr['stranka']]);
 }
 
 odpoved(400, ['ok' => false, 'chyba' => 'Neznámá akce.']);
