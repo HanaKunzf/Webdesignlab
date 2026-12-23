@@ -8,7 +8,8 @@
 //
 // Žádné heslo ani klíč tu není. Tajný klíč pro podpis odkazů si skript vytvoří sám ve složce
 // o úroveň výš než web (mimo public_html): ~/wdl-stazeni/. Tam je i záznam potvrzení (potvrzeni.csv).
-// Volitelně v ~/wdl-config.php: 'mailerlite_token' => '...' (pak se zapisuje přes API místo formuláře).
+// Zápis do MailerLite přes API: token v souboru ~/wdl-stazeni/mailerlite-token.txt (nebo 'mailerlite_token' v ~/wdl-config.php).
+// Bez tokenu se zkouší vložený formulář, ten ale MailerLite chrání reCAPTCHA, takže ze serveru neprojde.
 // Soubor neupravujte v TextEditu ani Wordu (rozbije uvozovky).
 
 const OD_EMAIL   = 'info@webdesignlab.cz';
@@ -125,6 +126,11 @@ function http_post($url, $telo, $hlavicky) {
 function zapis_mailerlite($email, $jmeno, $novinky, $potvrzeno, $ip) {
     $cfg = @include dirname(__DIR__) . '/wdl-config.php';
     $token = is_array($cfg) && !empty($cfg['mailerlite_token']) ? (string) $cfg['mailerlite_token'] : '';
+    if ($token === '') {
+        // Nejjednodušší cesta: textový soubor ~/wdl-stazeni/mailerlite-token.txt jen s tokenem API.
+        $f = slozka() . '/mailerlite-token.txt';
+        $token = is_file($f) ? trim((string) @file_get_contents($f)) : '';
+    }
     if ($token !== '') {
         $telo = json_encode([
             'email'        => $email,
