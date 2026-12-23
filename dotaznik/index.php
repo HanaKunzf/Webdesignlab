@@ -111,8 +111,18 @@ function slozka($domu) {
 }
 
 function posli_webhook($url, $data) {
+    $json = json_encode($data, JSON_UNESCAPED_UNICODE);
+    if (function_exists('curl_init')) {
+        $ch = curl_init($url);
+        curl_setopt_array($ch, [CURLOPT_POST => true, CURLOPT_POSTFIELDS => $json, CURLOPT_HTTPHEADER => ['Content-Type: application/json'],
+            CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 10]);
+        curl_exec($ch);
+        $kod = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        curl_close($ch);
+        return $kod >= 200 && $kod < 300;
+    }
     $ctx = stream_context_create(['http' => ['method' => 'POST', 'header' => "Content-Type: application/json\r\n",
-        'content' => json_encode($data, JSON_UNESCAPED_UNICODE), 'timeout' => 10, 'ignore_errors' => true]]);
+        'content' => $json, 'timeout' => 10, 'ignore_errors' => true]]);
     $out = @file_get_contents($url, false, $ctx);
     return $out !== false && isset($http_response_header[0]) && preg_match('/\s2\d\d\b/', $http_response_header[0]) === 1;
 }
