@@ -253,11 +253,11 @@ if ($akce === 'zadost') {
     if (!limit('ip10_' . $ip, 3, 600) || !limit('ipden_' . $ip, 10, 86400)) {
         odpoved(429, ['ok' => false, 'chyba' => 'Příliš mnoho pokusů. Zkuste to prosím později.']);
     }
-    if (!limit('mail_' . strtolower($email), 2, 86400)) {
+    $pr = produkt((string) ($vstup['produkt'] ?? ''));
+    if (!limit('mail_' . $pr['klic'] . '_' . strtolower($email), 2, 86400)) {
         // Neprozrazujeme, že adresa už žádala; jen se další e-mail nepošle.
         odpoved(200, ['ok' => true]);
     }
-    $pr = produkt((string) ($vstup['produkt'] ?? ''));
     if ($pr['skupina'] === '') {
         odpoved(503, ['ok' => false, 'chyba' => 'Stahování spouštím během pár dní. Zatím mi prosím napište na ' . OD_EMAIL . '.']);
     }
@@ -290,7 +290,7 @@ if ($akce === 'potvrdit') {
     $fh = @fopen($csv, 'a');
     if ($fh) {
         if ($novy) {
-            fputcsv($fh, ['zadost_utc', 'potvrzeno_utc', 'email', 'jmeno', 'novinky', 'ip_zadosti', 'ip_potvrzeni', 'mailerlite']);
+            fputcsv($fh, ['zadost_utc', 'potvrzeno_utc', 'email', 'jmeno', 'novinky', 'ip_zadosti', 'ip_potvrzeni', 'mailerlite', 'produkt']);
         }
         fputcsv($fh, [gmdate('Y-m-d H:i:s', (int) $d['t']), $potvrzeno, $d['e'], $d['n'] ?? '', !empty($d['w']) ? 'ano' : 'ne', $d['i'] ?? '', $ip, $ok ? 'ok' : 'CHYBA', $pr['klic']]);
         fclose($fh);
