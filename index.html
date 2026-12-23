@@ -26,7 +26,7 @@
 --mus:#e2b23a;--dark:light-dark(#2b2826,#0f1213);--line:light-dark(#e2e6e5,#2c3435);--card:light-dark(#ffffff,#1e2425)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
+html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:76px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Josefin Sans","Nunito Sans",sans-serif;line-height:1.05;margin:0 0 .5em;font-weight:700}
@@ -309,7 +309,7 @@ nav{background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur
 <section class="band ct" id="kontakt"><div class="in">
 <div>
 <h2>Napište mi, co potřebujete</h2>
-<p>Stačí pár vět: co děláte, co má web umět a do kdy ho potřebujete. Ozvu se do 2 pracovních dnů a domluvíme krátký hovor.</p>
+<p>Stačí pár vět: co děláte, co má web umět a do kdy ho potřebujete. Do 2 pracovních dnů se ozvu, pošlu vám krátký dotazník a domluvíme hovor.</p>
 <dl><dt>E-mail</dt><dd>info@webdesignlab.cz</dd><dt>Telefon a WhatsApp</dt><dd>+420 774 635 599</dd></dl>
 </div>
 <form id="f">
@@ -334,7 +334,7 @@ nav{background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur
 {
 const adds=[["Expres dodání (Start do 72 h)","+30 %"],["Kalkulačka nebo mini nástroj na web","od 6 900 Kč"],["Automatizace formuláře (e-mail, tabulka, Notion, CRM)","od 4 900 Kč"],["Další stránka s textem","1 900 Kč"],["Jazyková mutace","+30 % z ceny webu"],["Balíček 10 AI vizuálů","2 900 Kč"],["Redesign stávajícího webu","od 9 900 Kč"],["Fotky z fotobanky","cena fotek + 200 Kč"]];
 const care=[["Péče","590 Kč/měs.","Aktualizace, zálohy, bezpečnost a kontrola funkčnosti. Bez úprav obsahu."],["Péče+","1 490 Kč/měs.","Vše z Péče, k tomu až 1 h úprav obsahu a měsíční report návštěvnosti a poptávek."],["Péče o nástroje","+990 Kč/měs.","Za každý nástroj: hlídání rezervací, kalkulačky, automatizací nebo AI asistenta. Provozní poplatky nástrojů platíte zvlášť."],["Práce navíc","900 Kč/h","Nad 3 hodiny vždy naceněno předem."]];
-const steps=[["Poptávka","Napíšete přes formulář. Ozvu se do 2 pracovních dnů."],["Krátký hovor","Doptám se na to, co potřebuju vědět, a řeknu vám cenu a termín."],["Dotazník a podklady","Vyplníte krátký dotazník k webu a pošlete logo a fotky, pokud je máte."],["Návrh struktury a textů","Připravím, co bude na kterých stránkách. Připomínkujete a schválíte."],["Stavba","Stavím na dočasné adrese, váš současný web zatím běží dál."],["Kontrola a předání","Společně projdeme, opravím, spustím a ukážu vám, jak web upravovat."],["Péče","Když chcete, hlídám web i nástroje dál."]];
+const steps=[["Poptávka","Napíšete přes formulář. Do 2 pracovních dnů se ozvu a pošlu vám odkaz na dotazník."],["Krátký dotazník","Zabere asi 5 minut a většinu jen naklikáte."],["Hovor a podklady","Projdeme vaše odpovědi a řeknu vám cenu a termín. Potom pošlete logo a fotky, pokud je máte."],["Návrh struktury a textů","Připravím, co bude na kterých stránkách. Připomínkujete a schválíte."],["Stavba","Stavím na dočasné adrese, váš současný web zatím běží dál."],["Kontrola a předání","Společně projdeme, opravím, spustím a ukážu vám, jak web upravovat."],["Péče","Když chcete, hlídám web i nástroje dál."]];
 const qa=[["Zvládnu si web potom upravovat sám?","Ano. Web stavím tak, abyste si texty a fotky upravili sami, a dostanete k tomu krátký video návod."],["Potřebuji mít hotové texty?","Ne. Texty připravím podle dotazníku, vy je zkontrolujete a doplníte fakta. Pokud texty máte, třeba ze starého webu nebo od copywritera, použijeme je."],["Jak dlouho to trvá?","Start 7 pracovních dní, Firemní web 10–14 dní, Web + nástroj obvykle 3–4 týdny. Počítá se od chvíle, kdy mám podklady."],["Zařídíte doménu a hosting?","Ano. Doména i hosting jsou vaše a já mám jen administrátorský přístup, který mi můžete kdykoli odebrat. Výjimkou je šablona pro ordinace, ta běží na mém hostingu a doména zůstává na vaše jméno."],["Co když budu po spuštění potřebovat změnu?","Péče za 590 Kč měsíčně hlídá technickou stránku. Péče+ za 1 490 Kč měsíčně k tomu přidává až hodinu úprav obsahu. Větší změny nacením podle hodinové sazby 900 Kč."],["Umíte i kalkulačku nebo jednoduchou aplikaci?","Ano. Třeba kalkulačku ceny nebo formulář, který rovnou spočítá orientační cenu. Pošlete mi svůj nápad a řeknu vám, jestli a jak se dá udělat."],["Pomůžete mi s AI v podnikání?","Ano. Nastavím vám AI asistenta a šablony třeba na odpovědi zákazníkům nebo nabídky a ukážu vám, jak s nimi pracovat."],["Opravíte můj stávající web?","Jen po kontrole. Když má web špatnou strukturu, vyjde vás nový web většinou levněji než opravy."]];
 const e=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 document.getElementById('adds').innerHTML=adds.map(a=>`<li><span>${e(a[0])}</span><b>${e(a[1])}</b></li>`).join('');
