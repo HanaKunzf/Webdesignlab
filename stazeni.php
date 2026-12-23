@@ -25,8 +25,8 @@ const STRANKA    = 'https://webdesignlab.cz/demo/rezervace/potvrzeni/';
 // Dokud skupina chybí, formulář Ke stažení slušně odmítne.
 const PRODUKTY = [
     'rezervace'  => ['nazev' => 'rezervační plugin WDL Rezervace', 'skupina' => ML_SKUPINA, 'stranka' => '/demo/rezervace/'],
-    // Skupina „Plugin Ke stažení – stažení“ = 207643086645364716. Zapne se po vydání pluginu: sem místo '' (nebo 'skupina_ke_stazeni' v ~/wdl-config.php).
-    'ke-stazeni' => ['nazev' => 'plugin WDL Ke stažení', 'skupina' => '', 'stranka' => '/demo/ke-stazeni/'],
+    // Skupina „Plugin Ke stažení – stažení“.
+    'ke-stazeni' => ['nazev' => 'plugin WDL Ke stažení', 'skupina' => '207643086645364716', 'stranka' => '/demo/ke-stazeni/'],
 ];
 
 function produkt($klic) {

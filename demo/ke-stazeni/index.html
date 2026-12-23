@@ -108,9 +108,7 @@ input[type=text],input[type=email]{font:inherit;padding:11px 14px;border-radius:
 <p class="mute">Na web ho vložíte blokem „Soubory ke stažení“ nebo kódem <code>[wdl_ke_stazeni]</code>. Potřebujete WordPress 6.2 nebo novější a PHP 7.4 nebo novější. Soubory v seznamu jsou veřejné, smlouvy a dokumenty s osobními údaji do něj nedávejte.</p>
 </div>
 <div class="panel rv">
-<!-- DOČASNĚ: plugin ještě není vydaný. Po vydání smazat blok #dl-soon, odebrat hidden u formuláře a v stazeni.php doplnit skupinu. -->
-<div id="dl-soon"><p><strong>Stahování spouštím během pár dní.</strong> Chcete plugin hned? Napište mi a pošlu vám ho e-mailem.</p><a class="btn" href="/#kontakt">Napsat o plugin</a></div>
-<form hidden id="dl-form" action="/stazeni.php" method="post" novalidate>
+<form id="dl-form" action="/stazeni.php" method="post" novalidate>
 <label>Jméno<input type="text" name="jmeno" autocomplete="given-name" maxlength="80"></label>
 <label>E-mail *<input type="email" name="email" required autocomplete="email" maxlength="160"></label>
 <label class="check"><input type="checkbox" name="novinky"> <span>Chci občas dostat tip k pluginu a novinky (nepovinné)</span></label>
