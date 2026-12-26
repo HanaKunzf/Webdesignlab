@@ -47,7 +47,12 @@ nav .in{display:flex;align-items:center;gap:20px;min-height:68px;padding-inline:
 .dots{display:inline-flex;gap:4px;margin-left:auto}.dots i{width:7px;height:7px;border-radius:50%;background:var(--mus)}.dots i+i{background:var(--ink)}.dots i+i+i{background:var(--teal2)}
 .links{display:flex;gap:18px;margin-left:auto;font-weight:700;font-size:15px}.links a{text-decoration:none}.links a:hover{color:var(--teal2)}
 nav .btn{min-height:44px;font-size:15px}
-@media(max-width:900px){.links{display:none}nav .btn{margin-left:auto}}
+.burger,.s{display:none}
+@media(max-width:900px){nav .in{gap:10px}.burger{display:inline-flex;margin-left:auto;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:transparent;color:inherit;font:800 15px "Nunito Sans",sans-serif;cursor:pointer}
+.burger:focus-visible{outline:3px solid var(--mus);outline-offset:2px}
+.links{display:none;position:absolute;top:100%;left:0;right:0;margin:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:4px max(5vw,16px) 12px;max-height:calc(100vh - 70px);overflow-y:auto;box-shadow:0 18px 30px #0002}
+.links.open{display:flex}.links a{display:flex;align-items:center;min-height:48px;font-size:17px;border-bottom:1px solid var(--line)}.links a:last-child{border:0}}
+@media(max-width:480px){nav .btn{padding:0 14px}.l{display:none}.s{display:inline}}
 /* hero */
 .hero{background:var(--teal);color:#fff}
 .hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
@@ -161,9 +166,20 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-betwe
 <body>
 <nav><div class="in">
 <a class="logo" href="#top" aria-label="Webdesign Lab"><b>WE<i>B</i>DESIGN</b><span>LAB <em class="dots" aria-hidden="true"><i></i><i></i><i></i></em></span></a>
-<div class="links"><a href="#ukazky">Ukázky</a><a href="#sluzby">Služby</a><a href="#produkty">Produkty</a><a href="#cenik">Ceník</a><a href="#postup">Jak to probíhá</a><a href="#o-mne">O mně</a><a href="#faq">Otázky</a></div>
-<a class="btn b1" href="#kontakt">Napsat poptávku</a>
+<button class="burger" type="button" aria-expanded="false" aria-controls="menu"><svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M0 1h18M0 7h18M0 13h18" stroke="currentColor" stroke-width="2"/></svg>Menu</button>
+<div class="links" id="menu"><a href="#ukazky">Ukázky</a><a href="#sluzby">Služby</a><a href="#produkty">Produkty</a><a href="#cenik">Ceník</a><a href="#postup">Jak to probíhá</a><a href="#o-mne">O mně</a><a href="#faq">Otázky</a></div>
+<a class="btn b1" href="#kontakt"><span class="l">Napsat poptávku</span><span class="s">Poptávka</span></a>
 </div></nav>
+<script>
+{
+const b=document.querySelector('.burger'),m=document.getElementById('menu');
+const set=o=>{m.classList.toggle('open',o);b.setAttribute('aria-expanded',o)};
+b.addEventListener('click',()=>set(!m.classList.contains('open')));
+m.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
+document.addEventListener('click',e=>{if(!e.target.closest('nav'))set(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('open')){set(false);b.focus()}});
+}
+</script>
 
 <header class="band hero" id="top"><div class="in">
 <div>
