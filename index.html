@@ -126,7 +126,7 @@ textarea{min-height:130px;resize:vertical}
 #sent{font-weight:700;color:var(--teal2)}
 @media(max-width:820px){.ct .in{grid-template-columns:minmax(0,1fr)}}
 footer{background:var(--dark);color:#b9c2c1;font-size:15px}
-footer .in{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between}
+footer .in{display:flex;flex-wrap:wrap;gap:20px 48px;align-items:center}.ft-txt{display:flex;flex-direction:column;gap:6px}
 /* kalkulačka */
 .calc{margin-top:48px;background:#383532;border-radius:16px;padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:center}
 .calc fieldset{border:0;padding:0;margin:0 0 16px}.calc legend{font-weight:800;margin-bottom:8px;padding:0}
@@ -294,10 +294,13 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contain
 </div></section>
 
 <footer class="band" style="padding-block:32px"><div class="in">
+<img src="/img/logo-ctverec-svetle.svg" width="104" height="82" alt="Webdesign Lab" loading="lazy" style="display:block">
+<div class="ft-txt">
 <span>Hana Kunzfeldová · IČ 73119521 · Luční 174, 267 01 Králův Dvůr</span>
 <span>info@webdesignlab.cz · +420 774 635 599</span>
 <span><a href="https://www.instagram.com/webdesignlab.cz/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/101742633011117" target="_blank" rel="noopener">Facebook</a></span>
 <span><a href="/obchodni-podminky/">Obchodní podmínky</a> · <a href="/ochrana-osobnich-udaju/">Ochrana osobních údajů</a> · <a href="/cookies/">Cookies</a> · <button class="lk" id="ckopen" type="button">Nastavení cookies</button></span>
+</div>
 </div></footer>
 
 <script>

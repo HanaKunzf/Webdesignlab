@@ -79,7 +79,7 @@ section.block{padding:clamp(48px,7vw,90px) 0}
 .steps li{counter-increment:s;padding:8px 0 8px 46px;position:relative}
 .steps li::before{content:counter(s);position:absolute;left:0;top:6px;width:32px;height:32px;border-radius:50%;background:var(--mustard);font-weight:800;display:grid;place-items:center}
 footer{padding:40px 0 50px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center}
 :focus-visible{outline:3px solid var(--petrol);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 img[src*="/img/logo"]{width:146px;height:auto}@media(max-width:480px){img[src*="/img/logo"]{width:116px}}@media(max-width:480px){.top .btn{white-space:nowrap;padding:8px 14px;font-size:14px}.top .tag{display:none}}
@@ -304,7 +304,7 @@ img[src*="/img/logo"]{width:146px;height:auto}@media(max-width:480px){img[src*="
 </section>
 </main>
 
-<footer><div class="wrap"><span>© Webdesignlab · Hana Kunzfeldová</span><a href="/">webdesignlab.cz</a></div></footer>
+<footer><div class="wrap"><img src="/img/logo-ctverec.svg" width="104" height="82" alt="Webdesign Lab" loading="lazy" style="display:block"><span>© Webdesignlab · Hana Kunzfeldová</span><a href="/">webdesignlab.cz</a></div></footer>
 
 <script>
 /* Ukázka bez serveru: odpovědi rezervačního formuláře se počítají v prohlížeči. */

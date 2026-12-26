@@ -444,7 +444,7 @@ $txt = [
 <?php endif ?>
 </div>
 </main>
-<footer><div class="wrap">Hana Kunzfeldová · Webdesignlab.cz</div></footer>
+<footer><div class="wrap"><picture><source srcset="/img/logo-ctverec-svetle.svg" media="(prefers-color-scheme: dark)"><img src="/img/logo-ctverec.svg" width="104" height="82" alt="Webdesign Lab" loading="lazy" style="display:block;margin:0 0 12px"></picture>Hana Kunzfeldová · Webdesignlab.cz</div></footer>
 <script>
 (function () {
 	var bl = document.querySelectorAll('.blob');
