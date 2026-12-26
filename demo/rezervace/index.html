@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rezervační plugin pro WordPress – vyzkoušejte | Webdesignlab</title>
 <meta name="description" content="Jednoduchý rezervační systém pro WordPress. Vyzkoušejte si ho naživo a stáhněte si ho zdarma.">
+<link rel="canonical" href="https://webdesignlab.cz/demo/rezervace/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://webdesignlab.cz/demo/rezervace/">
+<meta property="og:title" content="WDL Rezervace: rezervační plugin pro WordPress zdarma">
+<meta property="og:description" content="Vyzkoušejte si rezervaci termínu naživo a stáhněte si plugin zdarma.">
+<meta property="og:image" content="https://webdesignlab.cz/img/og-rezervace.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="cs_CZ">
 <link rel="icon" href="/img/favicon.png">
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="wdlr/frontend.css">
@@ -17,47 +26,38 @@ h1,h2,h3{font-family:"Josefin Sans",system-ui,sans-serif;line-height:1.1;margin:
 h1{font-size:clamp(34px,5.4vw,58px)}h2{font-size:clamp(26px,3.4vw,38px)}h3{font-size:21px}
 p{margin:0 0 1em}a{color:var(--petrol-d)}
 .wrap{width:min(1120px,100% - 40px);margin:0 auto}
-.top{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(247,245,241,.72);border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
 .logo{font-family:"Josefin Sans",sans-serif;text-decoration:none;color:var(--ink);line-height:1;display:flex;flex-direction:column;gap:2px}
 .logo b{font-weight:400;font-size:22px;letter-spacing:.06em}.logo b i{font-style:normal;color:var(--petrol)}
 .logo span{display:flex;align-items:center;gap:6px;color:var(--petrol);font-size:15px;letter-spacing:.35em}
 .ldots{display:inline-flex;gap:4px;margin-left:auto}.ldots i{width:7px;height:7px;border-radius:50%;background:var(--mustard)}.ldots i+i{background:var(--ink)}.ldots i+i+i{background:var(--petrol)}
 .tag{font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(226,178,58,.2);color:#7a5a08}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:11px 22px;border-radius:999px;border:0;background:var(--petrol);color:#fff;font-weight:800;text-decoration:none;cursor:pointer;font:inherit;font-weight:800;transition:transform .25s,box-shadow .25s,background .25s}
-.btn:hover{transform:translateY(-2px);box-shadow:0 14px 28px -12px var(--petrol);background:var(--petrol-d)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:11px 22px;border-radius:999px;border:0;background:var(--petrol);color:#fff;font-weight:800;text-decoration:none;cursor:pointer;font:inherit;font-weight:800;transition:background .25s}
+.btn:hover{background:var(--petrol-d)}
 .btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
-.btn.alt:hover{border-color:var(--petrol);box-shadow:none;background:rgba(74,159,161,.08)}
+.btn.alt:hover{border-color:var(--petrol);background:rgba(74,159,161,.08)}
 .btn.mus{background:var(--mustard);color:var(--ink)}
-.btn.mus:hover{background:#d4a32b;box-shadow:0 14px 28px -12px var(--mustard)}
+.btn.mus:hover{background:#d4a32b}
 .hero{position:relative;overflow-x:clip;padding:clamp(56px,9vw,110px) 0 40px;isolation:isolate}
-.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;z-index:-1;will-change:transform}
-.b1{width:420px;height:420px;background:var(--petrol);top:-80px;right:-80px}
-.b2{width:300px;height:300px;background:var(--mustard);top:260px;left:-120px;opacity:.4}
-.b3{width:260px;height:260px;background:#9fd3cf;top:620px;right:10%;opacity:.45}
 .hero p.lead{font-size:clamp(18px,2vw,21px);color:var(--mute);max-width:640px}
 .hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
-.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;padding:0;list-style:none}
-.pills li{padding:6px 14px;border-radius:999px;background:var(--glass);border:1px solid rgba(255,255,255,.7);backdrop-filter:blur(8px);font-size:14px;font-weight:700;transition:transform .25s}
-.pills li:hover{transform:translateY(-2px)}
 section.block{padding:clamp(48px,7vw,90px) 0}
 .demo-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:22px}
 .switch{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
-.seg{display:inline-flex;padding:4px;border-radius:999px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(8px)}
+.seg{display:inline-flex;padding:4px;border-radius:999px;background:#fff;border:1px solid var(--line);}
 .seg button{border:0;background:transparent;font:inherit;font-size:14px;font-weight:700;padding:7px 14px;border-radius:999px;cursor:pointer;color:var(--ink);transition:background .2s,color .2s}
 .seg button[aria-pressed=true]{background:var(--ink);color:#fff}
 .seg button:hover:not([aria-pressed=true]){background:rgba(43,40,38,.07)}
 .dots{display:flex;gap:8px}
-.dots button{width:28px;height:28px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);cursor:pointer;transition:transform .2s}
-.dots button:hover{transform:scale(1.15)}
+.dots button{width:28px;height:28px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);cursor:pointer}
 .dots button[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
 .stage{position:relative;padding:clamp(18px,4vw,48px);border-radius:28px;background:linear-gradient(135deg,rgba(74,159,161,.35),rgba(226,178,58,.28)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ccircle cx='2' cy='2' r='1.4' fill='%232b2826' fill-opacity='.08'/%3E%3C/svg%3E");transition:background .4s}
 .stage.is-dark{background:linear-gradient(135deg,#1d2b2c,#2b2826)}
 .note{display:flex;gap:10px;align-items:flex-start;max-width:760px;margin:16px auto 0;font-size:14px;color:var(--mute)}
 .note b{color:var(--ink)}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px}
-.card{position:relative;padding:30px;border-radius:24px;background:var(--glass);border:1px solid rgba(255,255,255,.75);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 24px 50px -30px rgba(43,40,38,.35);transition:transform .3s,box-shadow .3s}
-.card:hover{transform:translateY(-4px);box-shadow:0 30px 60px -28px rgba(43,40,38,.45)}
+.card{position:relative;padding:30px;border-radius:24px;background:#fff;border:1px solid var(--line)}
 .card.pro{background:rgba(43,40,38,.92);color:#f4f1ec;border-color:rgba(255,255,255,.08)}
 .card.pro .price{color:var(--mustard)}
 .card h3{margin-bottom:14px}
@@ -84,9 +84,7 @@ section.block{padding:clamp(48px,7vw,90px) 0}
 footer{padding:40px 0 50px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 :focus-visible{outline:3px solid var(--petrol);outline-offset:3px}
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
-.reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.btn,.card,.pills li,.dots button{transition:none}.btn:hover,.card:hover,.pills li:hover{transform:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 </style>
 </head>
 <body>
@@ -98,23 +96,19 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 
 <main>
 <section class="hero">
-	<div class="blob b1" data-par="0.18"></div><div class="blob b2" data-par="-0.12"></div><div class="blob b3" data-par="0.08"></div>
 	<div class="wrap">
-		<h1 class="reveal">Rezervace termínů<br>přímo na vašem webu</h1>
-		<p class="lead reveal">Klient si sám vybere službu, den a čas. Vám přijde e-mail a rezervaci máte přehledně ve WordPressu. Bez měsíčních poplatků a bez složitého nastavování.</p>
-		<div class="cta reveal">
+		<h1>Rezervace termínů<br>přímo na vašem webu</h1>
+		<p class="lead">Klient si sám vybere službu, den a čas. Vám přijde e-mail a rezervaci máte přehledně ve WordPressu. Plugin pro WordPress je zdarma, česky a funguje v Divi i Gutenbergu.</p>
+		<div class="cta">
 			<a class="btn" href="#vyzkouset">Vyzkoušet naživo</a>
 			<a class="btn mus" href="#stahnout">Stáhnout zdarma</a>
 		</div>
-		<ul class="pills reveal">
-			<li>WordPress plugin</li><li>Funguje v Divi i Gutenbergu</li><li>Česky</li><li>Potvrzovací e-maily</li><li>Více pracovníků</li><li>Google Kalendář</li>
-		</ul>
 	</div>
 </section>
 
 <section class="block" id="vyzkouset">
 	<div class="wrap">
-		<div class="demo-head reveal">
+		<div class="demo-head">
 			<div>
 				<h2>Vyzkoušejte si to</h2>
 				<p style="margin:0;color:var(--mute)">Ukázka pro smyšlené masážní studio se třemi maséry. Přepněte si vzhled a barvu.</p>
@@ -133,7 +127,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 				</div>
 			</div>
 		</div>
-		<div class="stage reveal" id="stage">
+		<div class="stage" id="stage">
 			<div class="wdlr" data-lock-staff="0" id="wdlr-1" style="--wdlr-accent: #4a9fa1;" data-step="1">
 			<h3 class="wdlr-title">Objednejte se na masáž</h3>
 			<ol class="wdlr-progress" aria-hidden="true">
@@ -250,10 +244,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 
 <section class="block" id="funkce">
 	<div class="wrap">
-		<h2 class="reveal">Co plugin umí</h2>
-		<p class="reveal" style="color:var(--mute);max-width:640px">Všechno je v jednom pluginu zdarma. Zapnete si jen to, co potřebujete.</p>
+		<h2>Co plugin umí</h2>
+		<p style="color:var(--mute);max-width:640px">Všechno je v jednom pluginu zdarma. Zapnete si jen to, co potřebujete.</p>
 		<div class="cols">
-			<article class="card reveal">
+			<article class="card">
 				<h3>Rezervace</h3>
 				<ul>
 					<li>Služby s délkou, cenou a popisem</li>
@@ -262,7 +256,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 					<li>Formulář přes shortcode, 3 vzhledy a vlastní barva</li>
 				</ul>
 			</article>
-			<article class="card reveal">
+			<article class="card">
 				<h3>Tým a kalendář</h3>
 				<ul>
 					<li>Více pracovníků s vlastní pracovní dobou</li>
@@ -270,7 +264,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 					<li>Google Kalendář: rezervace se zapíšou, obsazené časy se zablokují</li>
 				</ul>
 			</article>
-			<article class="card pro reveal">
+			<article class="card pro">
 				<h3>Komunikace a správa</h3>
 				<ul>
 					<li>E-maily klientovi i vám, vlastní texty a odesílatel</li>
@@ -286,7 +280,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 
 <section class="block" id="stahnout">
 	<div class="wrap dl">
-		<div class="reveal">
+		<div>
 			<h2>Stáhněte si plugin zdarma</h2>
 			<p style="color:var(--mute)">Zadejte e-mail a pošlu vám odkaz ke stažení s krátkým návodem.</p>
 			<ol class="steps">
@@ -295,7 +289,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 				<li>Přidáte služby a pracovní dobu a na stránku vložíte jednoduchý kód.</li>
 			</ol>
 		</div>
-		<div class="card reveal">
+		<div class="card">
 			<!-- Potvrzení e-mailu řeší /stazeni.php (česky, z info@webdesignlab.cz). Po potvrzení zapíše kontakt do MailerLite,
 			     skupina „Plugin Rezervace – stažení“ spustí automatizaci s odkazem ke stažení. -->
 			<form id="dl-form" action="/stazeni.php" method="post" novalidate>
@@ -419,20 +413,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 			.catch(function () { msg.textContent = 'Odeslání se nepovedlo. Napište mi prosím na info@webdesignlab.cz.'; })
 			.then(function () { btn.disabled = false; });
 	});
-	var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-	var items = document.querySelectorAll('.reveal');
-	if (reduce || !('IntersectionObserver' in window)) { items.forEach(function (el) { el.classList.add('in'); }); }
-	else {
-		var io = new IntersectionObserver(function (en) { en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }); }, { threshold: 0.12 });
-		items.forEach(function (el) { io.observe(el); });
-	}
-	if (!reduce) {
-		var blobs = document.querySelectorAll('[data-par]'), tick = false;
-		window.addEventListener('scroll', function () {
-			if (tick) { return; } tick = true;
-			requestAnimationFrame(function () { var y = window.scrollY; blobs.forEach(function (b) { b.style.transform = 'translate3d(0,' + (y * b.dataset.par) + 'px,0)'; }); tick = false; });
-		}, { passive: true });
-	}
 })();
 </script>
 <script src="wdlr/frontend.js"></script>
