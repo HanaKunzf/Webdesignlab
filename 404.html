@@ -1,7 +1,95 @@
 <!DOCTYPE html>
-<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Stránka nenalezena | Webdesignlab.cz</title><meta name="robots" content="noindex">
-<link rel="icon" href="/img/favicon-32.png" sizes="32x32"><link rel="stylesheet" href="/fonts/fonts.css">
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#2f7476;color:#fff;font:18px/1.6 "Nunito Sans",system-ui,sans-serif;text-align:center;padding:24px}
-h1{font-family:"Josefin Sans",sans-serif;font-size:clamp(40px,8vw,72px);line-height:1;margin:0 0 12px}a{display:inline-block;margin-top:20px;background:#e2b23a;color:#2b2826;font-weight:800;text-decoration:none;padding:12px 24px;border-radius:999px}</style></head>
-<body><div><h1>Tady nic není</h1><p>Stránka se přestěhovala nebo nikdy neexistovala. Nový web má všechno na jedné stránce.</p><a href="/">Zpět na webdesignlab.cz</a></div></body></html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stránka nenalezena | Webdesignlab.cz</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2f7476">
+<link rel="icon" href="/img/favicon-32.png" sizes="32x32">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:#2f7476;color:#fff;font:17px/1.6 "Nunito Sans",system-ui,sans-serif}
+a{color:inherit;text-underline-offset:4px}
+header{background:#fff;color:#2b2826;padding:12px max(5vw,16px)}
+.logo{font-family:"Josefin Sans",sans-serif;text-decoration:none;line-height:1;display:inline-flex;flex-direction:column;gap:2px}
+.logo b{font-weight:400;font-size:22px;letter-spacing:.06em}.logo b i{font-style:normal;color:#4a9fa1}
+.logo span{display:flex;align-items:center;gap:6px;color:#4a9fa1;font-size:15px;letter-spacing:.35em}
+.dots{display:inline-flex;gap:4px;margin-left:auto}.dots i{width:7px;height:7px;border-radius:50%;background:#e2b23a}.dots i+i{background:#2b2826}.dots i+i+i{background:#4a9fa1}
+main{flex:1;width:min(1080px,100% - 32px);margin:0 auto;padding:clamp(32px,6vw,80px) 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+h1,h2{font-family:"Josefin Sans","Nunito Sans",sans-serif;line-height:1.05;margin:0 0 .5em}
+h1{font-size:clamp(38px,6vw,64px)}h2{font-size:24px;line-height:1.2}
+p{margin:0 0 1em}
+.path{font-weight:800;overflow-wrap:anywhere}
+.go{list-style:none;margin:24px 0 0;padding:0;border-top:1px solid #ffffff40}
+.go a{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:48px;padding:8px 0;border-bottom:1px solid #ffffff40;text-decoration:none;font-weight:800}
+.go small{font-weight:400;font-size:15px;color:#e6f3f3;text-align:right}
+.go a:hover{color:#ffd97a}
+.calc{background:#fff;color:#2b2826;border-radius:16px;padding:clamp(20px,4vw,32px)}
+.calc label{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;min-height:48px;border-bottom:1px solid #e2e6e5;cursor:pointer}
+.calc input{width:20px;height:20px;margin:0;accent-color:#2f7476}
+.row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;color:#5c5753}
+.sum{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:3px solid #2b2826;margin-top:4px;padding-top:12px;font-weight:800}
+.sum b{font-family:"Josefin Sans",sans-serif;font-size:48px;line-height:1;color:#2f7476}
+#say{min-height:3.2em;margin:12px 0;color:#5c5753}
+.btn{display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;background:#e2b23a;color:#2b2826;font-weight:800;text-decoration:none;text-align:center}
+.report{display:block;text-align:center;margin-top:12px;font-size:15px;color:#5c5753}
+a:focus-visible,input:focus-visible{outline:3px solid #e2b23a;outline-offset:2px}
+footer{background:#2b2826;color:#b9c2c1;font-size:15px;padding:18px max(5vw,16px)}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header><a class="logo" href="/" aria-label="Webdesign Lab, úvodní stránka"><b>WE<i>B</i>DESIGN</b><span>LAB <em class="dots" aria-hidden="true"><i></i><i></i><i></i></em></span></a></header>
+<main>
+<div>
+<h1>Tahle stránka se zatoulala</h1>
+<p>Chyba 404: na <span class="path" id="path">téhle adrese</span> nic není. Možná se přestěhovala při stavbě nového webu, možná v ní je překlep.</p>
+<ul class="go">
+<li><a href="/#ukazky">Ukázky <small>weby, které jsem postavila</small></a></li>
+<li><a href="/#cenik">Ceník <small>web od 12 900 Kč</small></a></li>
+<li><a href="/demo/rezervace/">WDL Rezervace <small>plugin zdarma</small></a></li>
+<li><a href="/demo/ke-stazeni/">WDL Ke stažení <small>plugin zdarma</small></a></li>
+<li><a href="/#kontakt">Napsat poptávku <small>odpovím do 2 pracovních dnů</small></a></li>
+</ul>
+</div>
+<div class="calc">
+<h2>Kolik bude stát ji najít?</h2>
+<p>Když už umím kalkulačky, spočítejte si to.</p>
+<label><input type="checkbox" data-p="300" data-s="Pod gaučem je jen tenisák a jedna ponožka."><span>Podívat se pod gauč</span><span>300 Kč</span></label>
+<label><input type="checkbox" data-p="50" data-s="Pes tvrdí, že o ničem neví. Tváří se ale podezřele."><span>Vyslechnout psa</span><span>1 piškot (50 Kč)</span></label>
+<label><input type="checkbox" data-p="900" data-s="V zálohách je web, verze 2 a „finální verze opravdu“. Tahle stránka ne."><span>Hodinu hrabat v zálohách</span><span>900 Kč</span></label>
+<label><input type="checkbox" data-pct="30" data-s="Expresně jsme zjistili, že tu pořád není."><span>Expresní hledání</span><span>+30 %</span></label>
+<div class="row"><span>Mezisoučet</span><span id="sub">0 Kč</span></div>
+<div class="row"><span>Sleva za zatoulanou stránku</span><span id="disc">0 Kč</span></div>
+<div class="sum"><span>Zaplatíte</span><b>0 Kč</b></div>
+<p id="say" role="status">Zaškrtněte, co všechno máme zkusit.</p>
+<a class="btn" href="/">Vzít mě na úvodní stránku</a>
+<a class="report" id="report" href="mailto:info@webdesignlab.cz?subject=Rozbit%C3%BD%20odkaz%20na%20webu">Nahlásit rozbitý odkaz</a>
+</div>
+</main>
+<footer>Hana Kunzfeldová · info@webdesignlab.cz · +420 774 635 599</footer>
+<script>
+(function () {
+	var path = location.pathname;
+	if (path !== '/404.html') {
+		document.getElementById('path').textContent = 'adrese ' + (path.length > 60 ? path.slice(0, 60) + '…' : path);
+		document.getElementById('report').href += '&body=' + encodeURIComponent('Nefunguje adresa: ' + location.href);
+	}
+	var boxes = [].slice.call(document.querySelectorAll('.calc input'));
+	function kc(n) { return n.toLocaleString('cs-CZ') + ' Kč'; }
+	boxes.forEach(function (box) {
+		box.addEventListener('change', function () {
+			var sum = 0, pct = 0, last = '';
+			boxes.forEach(function (b) { if (b.checked) { sum += +b.dataset.p || 0; pct += +b.dataset.pct || 0; last = b.dataset.s; } });
+			sum = Math.round(sum * (1 + pct / 100));
+			document.getElementById('sub').textContent = kc(sum);
+			document.getElementById('disc').textContent = sum ? '−' + kc(sum) : kc(0);
+			document.getElementById('say').textContent = box.checked ? box.dataset.s : (last || 'Zaškrtněte, co všechno máme zkusit.');
+		});
+	});
+})();
+</script>
+</body>
+</html>
