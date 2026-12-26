@@ -14,9 +14,6 @@ body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:#2f
 a{color:inherit;text-underline-offset:4px}
 header{background:#fff;color:#2b2826;padding:12px max(5vw,16px)}
 .logo{font-family:"Josefin Sans",sans-serif;text-decoration:none;line-height:1;display:inline-flex;flex-direction:column;gap:2px}
-.logo b{font-weight:400;font-size:22px;letter-spacing:.06em}.logo b i{font-style:normal;color:#4a9fa1}
-.logo span{display:flex;align-items:center;gap:6px;color:#4a9fa1;font-size:15px;letter-spacing:.35em}
-.dots{display:inline-flex;gap:4px;margin-left:auto}.dots i{width:7px;height:7px;border-radius:50%;background:#e2b23a}.dots i+i{background:#2b2826}.dots i+i+i{background:#4a9fa1}
 main{flex:1;width:min(1080px,100% - 32px);margin:0 auto;padding:clamp(32px,6vw,80px) 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
 h1,h2{font-family:"Josefin Sans","Nunito Sans",sans-serif;line-height:1.05;margin:0 0 .5em}
 h1{font-size:clamp(38px,6vw,64px)}h2{font-size:24px;line-height:1.2}
@@ -38,10 +35,11 @@ p{margin:0 0 1em}
 a:focus-visible,input:focus-visible{outline:3px solid #e2b23a;outline-offset:2px}
 footer{background:#2b2826;color:#b9c2c1;font-size:15px;padding:18px max(5vw,16px)}
 @media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}}
+img[src*="/img/logo"]{width:146px;height:auto}@media(max-width:480px){img[src*="/img/logo"]{width:116px}}
 </style>
 </head>
 <body>
-<header><a class="logo" href="/" aria-label="Webdesign Lab, úvodní stránka"><b>WE<i>B</i>DESIGN</b><span>LAB <em class="dots" aria-hidden="true"><i></i><i></i><i></i></em></span></a></header>
+<header><a class="logo" href="/" aria-label="Webdesign Lab, úvodní stránka"><img src="/img/logo.png" width="146" height="40" alt="Webdesign Lab" style="display:block"></a></header>
 <main>
 <div>
 <h1>Tahle stránka se zatoulala</h1>

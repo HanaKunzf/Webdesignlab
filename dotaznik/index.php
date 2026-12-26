@@ -335,9 +335,6 @@ h1{font-size:clamp(32px,5vw,50px)}h2{font-size:28px}h2:focus{outline:0}p{margin:
 header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--soft)}
 header .wrap{display:flex;align-items:center;min-height:68px}
 .logo{font-family:"Josefin Sans",sans-serif;color:inherit;text-decoration:none;line-height:1;display:flex;flex-direction:column;gap:2px}
-.logo b{font-weight:400;font-size:22px;letter-spacing:.06em}.logo b i{font-style:normal;color:var(--teal2)}
-.logo span{display:flex;align-items:center;gap:6px;color:var(--teal2);font-size:15px;letter-spacing:.35em}
-.dots{display:inline-flex;gap:4px;margin-left:auto}.dots i{width:7px;height:7px;border-radius:50%;background:var(--mus)}.dots i+i{background:var(--ink)}.dots i+i+i{background:var(--teal2)}
 main{flex:1;position:relative;isolation:isolate;overflow:clip;padding:clamp(32px,6vw,72px) 0}
 .blob{position:absolute;border-radius:50%;filter:blur(70px);z-index:-1;pointer-events:none;will-change:transform}
 .m1{width:460px;height:460px;background:#4a9fa1;opacity:.4;top:-120px;right:-140px}
@@ -385,7 +382,7 @@ main{padding:0;overflow:visible;isolation:auto}.wrap{width:100%}
 div.jen-tisk{display:block}thead.jen-tisk{display:table-header-group}tfoot.jen-tisk{display:table-footer-group}
 .tisk{position:relative;z-index:1}.tisk>tbody>tr>td{padding:0 18mm}
 .t-pozadi{position:fixed;inset:0;background:radial-gradient(circle at 100% 0,#4a9fa159,#4a9fa100 85mm),radial-gradient(circle at 0 78%,#e2b23a3d,#e2b23a00 70mm),#f7f5f1}
-.t-hlava{display:flex;justify-content:space-between;align-items:center;padding:11mm 18mm 6mm}.t-hlava .logo b{font-size:20pt}.t-hlava .logo span{font-size:13pt}
+.t-hlava{display:flex;justify-content:space-between;align-items:center;padding:11mm 18mm 6mm}
 .t-misto{height:25mm}
 .t-pata{position:fixed;z-index:2;left:18mm;right:18mm;bottom:9mm;padding-top:3.5mm;border-top:3px solid var(--teal);display:flex!important;justify-content:space-between;gap:8mm;font-size:9pt;line-height:1.45}
 .t-pata b{font-size:10pt}.t-pata div+div{text-align:right}.t-pata a{color:var(--teal);text-decoration:none;font-weight:700}
@@ -395,11 +392,12 @@ div.jen-tisk{display:block}thead.jen-tisk{display:table-header-group}tfoot.jen-t
 }
 @media(max-width:520px){.kroky{font-size:13px}.nav .btn{flex:1 1 auto}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.btn:hover,.chips label:hover{transform:none}}
+img[src*="/img/logo"]{width:146px;height:auto}@media(max-width:480px){img[src*="/img/logo"]{width:116px}}
 </style>
 </head>
 <body>
 <div id="prog"></div>
-<header><div class="wrap"><a class="logo" href="/" aria-label="Webdesign Lab"><b>WE<i>B</i>DESIGN</b><span>LAB <em class="dots" aria-hidden="true"><i></i><i></i><i></i></em></span></a></div></header>
+<header><div class="wrap"><a class="logo" href="/" aria-label="Webdesign Lab"><picture><source srcset="/img/logo-tmave.png" media="(prefers-color-scheme: dark)"><img src="/img/logo.png" width="146" height="40" alt="Webdesign Lab" style="display:block"></picture></a></div></header>
 <main>
 <div class="blob m1" data-s=".25"></div><div class="blob m2" data-s="-.15"></div>
 <div class="wrap">
@@ -434,7 +432,7 @@ $txt = [
 <section class="card kopie">
 <div class="jen-tisk t-pozadi"></div>
 <table class="tisk" role="presentation">
-<thead class="jen-tisk"><tr><td><div class="t-hlava"><a class="logo" href="/" aria-label="Webdesign Lab"><b>WE<i>B</i>DESIGN</b><span>LAB <em class="dots" aria-hidden="true"><i></i><i></i><i></i></em></span></a></div></td></tr></thead>
+<thead class="jen-tisk"><tr><td><div class="t-hlava"><a class="logo" href="/" aria-label="Webdesign Lab"><img src="/img/logo.png" width="175" height="48" alt="Webdesign Lab" style="display:block"></a></div></td></tr></thead>
 <tfoot class="jen-tisk"><tr><td><div class="t-misto"></div></td></tr></tfoot>
 <tbody><tr><td><h2>Vaše odpovědi</h2>
 <p class="mute"><?= h($data['nazev']) ?>, <?= (new DateTime('now', new DateTimeZone('Europe/Prague')))->format('j. n. Y') ?></p>
