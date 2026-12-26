@@ -271,7 +271,7 @@ if ($stav === 'ok' && $znacka !== '' && is_file($znacka)) {
             // Adresa je z podepsaného odkazu, takže kopii nejde nechat poslat někomu cizímu.
             $kopie = posli_mail($klient['email'], 'Kopie vašich odpovědí z dotazníku',
                 "Dobrý den,\n\nděkuji za vyplnění dotazníku. Odpovědi si projdu a do 2 pracovních dnů se vám ozvu. Tady máte jejich kopii.\n\n"
-                . "Chcete něco doplnit nebo změnit? Stačí odpovědět na tento e-mail.\n\nHana Kunzfeldová\nWebdesignlab.cz\n+420 774 635 599\n\n"
+                . "Chcete něco doplnit nebo změnit? Stačí odpovědět na tento e-mail.\n\nHana Kunzfeldová\nWebdesignlab.cz\n+420 705 905 649\n\n"
                 . "----------\n\n" . $text, EMAIL);
         } else {
             if ($znacka !== '') {
@@ -426,7 +426,7 @@ $txt = [
 ][$stav]; ?>
 <div class="card" role="status"><div class="ico" aria-hidden="true"><?= $txt[0] ?></div><h1><?= h($txt[1]) ?></h1><p><?= h($txt[2]) ?></p>
 <?php if ($kopie): ?><p>Kopii odpovědí jsem vám poslala na <?= h($klient['email']) ?>. Kdyby nedorazila, podívejte se do spamu.</p><?php endif ?>
-<p>Hana Kunzfeldová<br><a href="mailto:<?= EMAIL ?>"><?= EMAIL ?></a>, +420 774 635 599</p>
+<p>Hana Kunzfeldová<br><a href="mailto:<?= EMAIL ?>"><?= EMAIL ?></a>, +420 705 905 649</p>
 <div class="nav"><a class="btn b1" href="<?= $stav === 'neplatny' ? '/#kontakt' : '/' ?>"><?= $stav === 'neplatny' ? 'Poslat poptávku' : 'Na web Webdesignlab' ?></a><?php if ($stav === 'dekuji' && $text !== ''): ?><button class="btn b2" type="button" id="pdf" hidden>Uložit odpovědi do PDF</button><?php endif ?></div></div>
 <?php if ($stav === 'dekuji' && $text !== ''): ?>
 <section class="card kopie">
@@ -438,7 +438,7 @@ $txt = [
 <p class="mute"><?= h($data['nazev']) ?>, <?= (new DateTime('now', new DateTimeZone('Europe/Prague')))->format('j. n. Y') ?></p>
 <dl><?php foreach ($OTAZKY as $id => $o) { $a = odpoved_textem($o, $v[$id]); if ($a !== '') { echo '<div><dt>' . h($o['q']) . '</dt><dd>' . nl2br(h($a)) . "</dd></div>\n"; } } ?></dl>
 </td></tr></tbody></table>
-<div class="jen-tisk t-pata"><div><b>Hana Kunzfeldová</b><br>IČ 73119521 · Luční 174, 267 01 Králův Dvůr</div><div><a href="mailto:<?= EMAIL ?>"><?= EMAIL ?></a> · +420 774 635 599<br><a href="https://webdesignlab.cz/">webdesignlab.cz</a></div></div>
+<div class="jen-tisk t-pata"><div><b>Hana Kunzfeldová</b><br>IČ 73119521 · Luční 174, 267 01 Králův Dvůr</div><div><a href="mailto:<?= EMAIL ?>"><?= EMAIL ?></a> · +420 705 905 649<br><a href="https://webdesignlab.cz/">webdesignlab.cz</a></div></div>
 </section>
 <?php endif ?>
 <?php endif ?>
