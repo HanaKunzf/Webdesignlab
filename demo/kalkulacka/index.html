@@ -102,6 +102,8 @@ label{display:block;font-weight:600;font-size:14px;margin-bottom:4px}
 .steps div{background:var(--bg2);border-radius:18px;padding:22px;transition:transform .25s}
 .steps div:hover{transform:translateY(-4px)}
 .steps b{display:block;font-size:34px;color:var(--brand);font-weight:800;line-height:1}
+.chci{padding:clamp(32px,5vw,56px) 0;border-top:1px solid var(--line)}
+.chci .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
 footer{background:#101418;color:#c9cfdb;padding:28px 0;font-size:14px}
 footer .wrap{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap}
 /* admin */
@@ -141,7 +143,7 @@ td .num{width:110px}
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<div class="demo">Ukázka pro vyzkoušení. Firma je smyšlená a vše, co tu změníte, se ukládá jen ve vašem prohlížeči.</div>
+<div class="demo">Ukázka pro vyzkoušení. Firma je smyšlená a vše, co tu změníte, se ukládá jen ve vašem prohlížeči. <a href="/kalkulacka-na-web/" style="color:inherit;white-space:nowrap">Chci ji na svůj web</a></div>
 <header class="top"><div class="wrap">
   <a href="/" class="btn ghost sm" style="margin-right:4px">← Web</a><div class="logo"><i></i><span id="brandName">Malířství Barvínek</span></div>
   <nav class="tabs" aria-label="Přepnout pohled">
@@ -194,6 +196,7 @@ td .num{width:110px}
         <div id="leadOk" hidden>
           <div class="okmsg">Poptávka je uložená. Tady je její náhled, najdete ji i <a href="#admin">v administraci</a>.</div>
           <div class="doc" id="leadDoc"></div>
+          <p style="margin:0 0 12px">Takhle by poptávka přišla vám. <a href="/?zajem=kalkulacka#kontakt">Chci to na svůj web</a></p>
           <div class="acts"><button class="btn sm" type="button" id="pdfBtn" hidden>Stáhnout PDF</button><button class="btn ghost sm" type="button" id="againBtn">Spočítat znovu</button></div>
           <p class="note" id="pdfMsg" style="margin-top:8px" hidden></p>
         </div>
@@ -276,6 +279,12 @@ td .num{width:110px}
     </div>
   </div>
 </main>
+
+<!-- ===== CHCI NA SVŮJ WEB ===== -->
+<section class="chci" id="chci"><div class="wrap">
+  <div><h2 style="margin:0 0 6px">Chcete takovou na svůj web?</h2><p style="margin:0">Od 6 900 Kč, s vašimi službami, cenami a barvami.</p></div>
+  <div class="acts"><a class="btn" href="/kalkulacka-na-web/">Co je v ceně</a><a class="btn ghost" href="/?zajem=kalkulacka#kontakt">Napsat poptávku</a></div>
+</div></section>
 
 <footer><div class="wrap"><span><a href="/" style="color:#fff">← Zpět na webdesignlab.cz</a> · Ukázka kalkulačky s administrací</span><span>Data jen ve vašem prohlížeči, nic se neodesílá</span></div></footer>
 <div class="toast" id="toast" role="status"></div>
