@@ -14,7 +14,7 @@ RewriteRule ^ https://webdesignlab.cz%{REQUEST_URI} [L,R=301]
 RewriteRule ^(feed|comments/feed|wp-admin|wp-login\.php|xmlrpc\.php|wp-json)(/.*)?$ / [L,R=301]
 # Pravděpodobné adresy stránek starého webu na sekce nového
 RewriteRule ^(kontakt|kontaktuj|kontakty)/?$ /#kontakt [NE,L,R=301]
-RewriteRule ^(cenik|ceny)/?$ /#cenik [NE,L,R=301]
+RewriteRule ^ceny/?$ /cenik/ [L,R=301]
 RewriteRule ^(o-mne|o-nas|omne)/?$ /#o-mne [NE,L,R=301]
 RewriteRule ^(sluzby|webdesign|tvorba-webu)/?$ /#sluzby [NE,L,R=301]
 RewriteRule ^(portfolio|reference|ukazky|projekty)/?$ /#ukazky [NE,L,R=301]
