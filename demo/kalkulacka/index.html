@@ -102,11 +102,8 @@ label{display:block;font-weight:600;font-size:14px;margin-bottom:4px}
 .steps div{background:var(--bg2);border-radius:18px;padding:22px;transition:transform .25s}
 .steps div:hover{transform:translateY(-4px)}
 .steps b{display:block;font-size:34px;color:var(--brand);font-weight:800;line-height:1}
-.chci{scroll-margin-top:64px;padding:clamp(40px,6vw,72px) 0;background:var(--bg);border-top:1px solid var(--line)}
-.chci .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px clamp(24px,5vw,64px);align-items:start}
-.chci .kc{font-size:22px;font-weight:800}
-.chci ul{margin:0 0 20px;padding-left:1.2em}.chci li{margin-bottom:8px}
-@media(max-width:900px){.chci .wrap{grid-template-columns:minmax(0,1fr)}}@media(max-width:600px){.chci{scroll-margin-top:100px}}
+.chci{padding:clamp(32px,5vw,56px) 0;border-top:1px solid var(--line)}
+.chci .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
 footer{background:#101418;color:#c9cfdb;padding:28px 0;font-size:14px}
 footer .wrap{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap}
 /* admin */
@@ -146,7 +143,7 @@ td .num{width:110px}
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<div class="demo">Ukázka pro vyzkoušení. Firma je smyšlená a vše, co tu změníte, se ukládá jen ve vašem prohlížeči. <a href="#chci" id="chciTop" style="color:inherit;white-space:nowrap">Chci ji na svůj web</a></div>
+<div class="demo">Ukázka pro vyzkoušení. Firma je smyšlená a vše, co tu změníte, se ukládá jen ve vašem prohlížeči. <a href="/kalkulacka-na-web/" style="color:inherit;white-space:nowrap">Chci ji na svůj web</a></div>
 <header class="top"><div class="wrap">
   <a href="/" class="btn ghost sm" style="margin-right:4px">← Web</a><div class="logo"><i></i><span id="brandName">Malířství Barvínek</span></div>
   <nav class="tabs" aria-label="Přepnout pohled">
@@ -285,25 +282,8 @@ td .num{width:110px}
 
 <!-- ===== CHCI NA SVŮJ WEB ===== -->
 <section class="chci" id="chci"><div class="wrap">
-  <div>
-    <h2>Chcete takovou na svůj web?</h2>
-    <p class="kc">Od 6 900 Kč, jednorázově</p>
-    <p>Napište mi, co děláte a podle čeho počítáte cenu. Přesnou částku se dozvíte předem, po krátkém hovoru.</p>
-    <p style="margin:0"><a class="btn" href="/?zajem=kalkulacka#kontakt">Chci kalkulačku na svůj web</a></p>
-  </div>
-  <div>
-    <h3>Co je v ceně</h3>
-    <ul>
-      <li>kalkulačka s vašimi službami, cenami a příplatky, ve vašich barvách</li>
-      <li>administrace, kde si ceny a texty měníte sami</li>
-      <li>poptávka s výpočtem do e-mailu a potvrzení pro zákazníka</li>
-      <li>po prvních poptávkách společná kontrola, jestli ceny sedí, a jejich doladění</li>
-    </ul>
-    <h3>Co cenu zvedne</h3>
-    <p>Složitější výpočet, než je v ukázce, nebo napojení na tabulku, Notion či CRM (od 4 900 Kč).</p>
-    <h3>Půjde to na můj web?</h3>
-    <p style="margin:0">Pošlete mi jeho adresu a řeknu vám to ještě před objednávkou. Když web nemáte, můžu ho udělat i s kalkulačkou.</p>
-  </div>
+  <div><h2 style="margin:0 0 6px">Chcete takovou na svůj web?</h2><p style="margin:0">Od 6 900 Kč, s vašimi službami, cenami a barvami.</p></div>
+  <div class="acts"><a class="btn" href="/kalkulacka-na-web/">Co je v ceně</a><a class="btn ghost" href="/?zajem=kalkulacka#kontakt">Napsat poptávku</a></div>
 </div></section>
 
 <footer><div class="wrap"><span><a href="/" style="color:#fff">← Zpět na webdesignlab.cz</a> · Ukázka kalkulačky s administrací</span><span>Data jen ve vašem prohlížeči, nic se neodesílá</span></div></footer>
@@ -501,7 +481,6 @@ function route(){
   scrollTo(0,0);
 }
 addEventListener('hashchange',route);
-$('chciTop').addEventListener('click',e=>{e.preventDefault();$('chci').scrollIntoView({behavior:still?'auto':'smooth'})});
 
 /* ===== effects ===== */
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.15});
