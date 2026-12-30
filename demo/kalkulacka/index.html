@@ -3,11 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kalkulačka s administrací – demo</title>
+<title>Ukázka kalkulačky ceny malování s administrací | WebdesignLab</title>
 <meta name="claude:search" content="Interaktivní ukázka cenové kalkulačky pro malířskou firmu s vyzkoušitelnou administrací. Návštěvník spočítá orientační cenu malování a odešle poptávku, v administraci pak mění ceny, příplatky, vzhled a vidí přijaté poptávky. Moderní stránka s poloprůhlednými kartami a jemnými animacemi, podobná konfigurátoru ceny nebo cenovému kalkulátoru.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta name="description" content="Vyzkoušejte si kalkulačku ceny na webu: zákazník spočítá malování a pošle poptávku, vy si v administraci měníte ceny a texty.">
+<link rel="canonical" href="https://webdesignlab.cz/demo/kalkulacka/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://webdesignlab.cz/demo/kalkulacka/">
+<meta property="og:title" content="Ukázka kalkulačky ceny malování s administrací">
+<meta property="og:description" content="Vyzkoušejte si kalkulačku ceny na webu: zákazník spočítá malování a pošle poptávku, vy si v administraci měníte ceny a texty.">
+<meta property="og:image" content="https://webdesignlab.cz/img/og.jpg?v=5">
+<meta property="og:locale" content="cs_CZ">
+<link rel="icon" href="/img/favicon-32.png" sizes="32x32">
 <style>
+@font-face{font-family:Manrope;font-style:normal;font-weight:400 800;font-display:swap;src:url(/fonts/Manrope-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Manrope;font-style:normal;font-weight:400 800;font-display:swap;src:url(/fonts/Manrope-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
 :root{color-scheme:light dark;--brand:#2f5bea;--bg:light-dark(#ffffff,#0f1320);--bg2:light-dark(#f3f5fb,#161b2c);--ink:light-dark(#101418,#eef1f8);--mute:light-dark(#5a6372,#a6aec0);--line:light-dark(#dfe3ec,#2a3147);--glass:light-dark(rgba(255,255,255,.72),rgba(22,27,44,.72));--yel:#ffd84a;--ok:#1f9d63;--bad:#d6453d}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
