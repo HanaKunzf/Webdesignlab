@@ -192,8 +192,22 @@ footer.pt{background:var(--bg);color:var(--mute);padding:24px max(5vw,16px);text
 <div class="tot" aria-live="polite"><span>Jednorázově</span><b id="sum">24 900 Kč</b><span id="zal">záloha 50 %: 12 450 Kč</span><div class="m" id="mes">+ 590 Kč měsíčně</div><span style="margin-top:10px">Orientační cena, přesnou potvrdím po hovoru.</span></div>
 </div>
 <div class="extra">
-<div><h3>Doplňky</h3><ul class="rows" id="adds"></ul></div>
-<div><h3>Péče po spuštění</h3><ul class="rows" id="care"></ul></div>
+<div><h3>Doplňky</h3><ul class="rows">
+<li><span>Expres dodání (Start do 72 h)</span><b>+30 %</b></li>
+<li><span>Kalkulačka nebo mini nástroj na web</span><b>od 6 900 Kč</b></li>
+<li><span>Automatizace formuláře (e-mail, tabulka, Notion, CRM)</span><b>od 4 900 Kč</b></li>
+<li><span>Další stránka s textem</span><b>1 900 Kč</b></li>
+<li><span>Jazyková mutace</span><b>+30 % z ceny webu</b></li>
+<li><span>Balíček 10 AI vizuálů</span><b>2 900 Kč</b></li>
+<li><span>Redesign stávajícího webu</span><b>od 9 900 Kč</b></li>
+<li><span>Fotky z fotobanky</span><b>cena fotek + 200 Kč</b></li>
+</ul></div>
+<div><h3>Péče po spuštění</h3><ul class="rows">
+<li><span>Péče<small>Pro weby na míru ve WordPressu: aktualizace, zálohy, bezpečnost a kontrola funkčnosti. Bez úprav obsahu. Šablona pro ordinace má péči už v ceně.</small></span><b>590 Kč/měs.</b></li>
+<li><span>Péče+<small>Vše z Péče, k tomu až 1 h úprav obsahu a měsíční report návštěvnosti a poptávek.</small></span><b>1 490 Kč/měs.</b></li>
+<li><span>Péče o nástroje<small>Za každý nástroj: hlídání rezervací, kalkulačky, automatizací nebo AI asistenta. Provozní poplatky nástrojů platíte zvlášť.</small></span><b>+990 Kč/měs.</b></li>
+<li><span>Práce navíc<small>Nad 3 hodiny vždy naceněno předem.</small></span><b>900 Kč/h</b></li>
+</ul></div>
 </div>
 <div class="terms"><span>Záloha 50 % po potvrzení objednávky, zbytek při předání.</span><span>Doména a hosting nejsou v ceně (obvykle 1 000–1 500 Kč ročně) a patří vám.</span></div>
 </div></section>
@@ -201,11 +215,6 @@ footer.pt{background:var(--bg);color:var(--mute);padding:24px max(5vw,16px);text
 <footer class="pt"><picture><source srcset="/img/logo-ctverec-svetle.svg" media="(prefers-color-scheme: dark)"><img src="/img/logo-ctverec.svg" width="104" height="82" alt="WebdesignLab" loading="lazy" style="display:block;margin:0 auto 16px"></picture><a href="/obchodni-podminky/">Obchodní podmínky</a> <a href="/ochrana-osobnich-udaju/">Ochrana osobních údajů</a> <a href="/cookies/">Cookies</a> <a href="https://www.instagram.com/webdesignlab.cz/" target="_blank" rel="noopener">Instagram</a> <a href="https://www.facebook.com/101742633011117" target="_blank" rel="noopener">Facebook</a></footer>
 <script>
 {
-const adds=[["Expres dodání (Start do 72 h)","+30 %"],["Kalkulačka nebo mini nástroj na web","od 6 900 Kč"],["Automatizace formuláře (e-mail, tabulka, Notion, CRM)","od 4 900 Kč"],["Další stránka s textem","1 900 Kč"],["Jazyková mutace","+30 % z ceny webu"],["Balíček 10 AI vizuálů","2 900 Kč"],["Redesign stávajícího webu","od 9 900 Kč"],["Fotky z fotobanky","cena fotek + 200 Kč"]];
-const care=[["Péče","590 Kč/měs.","Pro weby na míru ve WordPressu: aktualizace, zálohy, bezpečnost a kontrola funkčnosti. Bez úprav obsahu. Šablona pro ordinace má péči už v ceně."],["Péče+","1 490 Kč/měs.","Vše z Péče, k tomu až 1 h úprav obsahu a měsíční report návštěvnosti a poptávek."],["Péče o nástroje","+990 Kč/měs.","Za každý nástroj: hlídání rezervací, kalkulačky, automatizací nebo AI asistenta. Provozní poplatky nástrojů platíte zvlášť."],["Práce navíc","900 Kč/h","Nad 3 hodiny vždy naceněno předem."]];
-const e=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-document.getElementById('adds').innerHTML=adds.map(a=>`<li><span>${e(a[0])}</span><b>${e(a[1])}</b></li>`).join('');
-document.getElementById('care').innerHTML=care.map(a=>`<li><span>${e(a[0])}<small>${e(a[2])}</small></span><b>${e(a[1])}</b></li>`).join('');
 const kc=n=>n.toLocaleString('cs-CZ')+' Kč';
 const sumEl=document.getElementById('sum');
 let pg=0;const pgEl=document.getElementById('pg'),exp=document.getElementById('d-exp');
