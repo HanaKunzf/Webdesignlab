@@ -3,11 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kalkulačka s administrací – demo</title>
+<title>Ukázka kalkulačky ceny malování s administrací | WebdesignLab</title>
 <meta name="claude:search" content="Interaktivní ukázka cenové kalkulačky pro malířskou firmu s vyzkoušitelnou administrací. Návštěvník spočítá orientační cenu malování a odešle poptávku, v administraci pak mění ceny, příplatky, vzhled a vidí přijaté poptávky. Moderní stránka s poloprůhlednými kartami a jemnými animacemi, podobná konfigurátoru ceny nebo cenovému kalkulátoru.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta name="description" content="Vyzkoušejte si kalkulačku ceny na webu: zákazník spočítá malování a pošle poptávku, vy si v administraci měníte ceny a texty.">
+<link rel="canonical" href="https://webdesignlab.cz/demo/kalkulacka/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://webdesignlab.cz/demo/kalkulacka/">
+<meta property="og:title" content="Ukázka kalkulačky ceny malování s administrací">
+<meta property="og:description" content="Vyzkoušejte si kalkulačku ceny na webu: zákazník spočítá malování a pošle poptávku, vy si v administraci měníte ceny a texty.">
+<meta property="og:image" content="https://webdesignlab.cz/img/og.jpg?v=5">
+<meta property="og:locale" content="cs_CZ">
+<link rel="icon" href="/img/favicon-32.png" sizes="32x32">
 <style>
+@font-face{font-family:Manrope;font-style:normal;font-weight:400 800;font-display:swap;src:url(/fonts/Manrope-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Manrope;font-style:normal;font-weight:400 800;font-display:swap;src:url(/fonts/Manrope-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
 :root{color-scheme:light dark;--brand:#2f5bea;--bg:light-dark(#ffffff,#0f1320);--bg2:light-dark(#f3f5fb,#161b2c);--ink:light-dark(#101418,#eef1f8);--mute:light-dark(#5a6372,#a6aec0);--line:light-dark(#dfe3ec,#2a3147);--glass:light-dark(rgba(255,255,255,.72),rgba(22,27,44,.72));--yel:#ffd84a;--ok:#1f9d63;--bad:#d6453d}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -102,6 +112,8 @@ label{display:block;font-weight:600;font-size:14px;margin-bottom:4px}
 .steps div{background:var(--bg2);border-radius:18px;padding:22px;transition:transform .25s}
 .steps div:hover{transform:translateY(-4px)}
 .steps b{display:block;font-size:34px;color:var(--brand);font-weight:800;line-height:1}
+.chci{padding:clamp(32px,5vw,56px) 0;border-top:1px solid var(--line)}
+.chci .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
 footer{background:#101418;color:#c9cfdb;padding:28px 0;font-size:14px}
 footer .wrap{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap}
 /* admin */
@@ -141,7 +153,7 @@ td .num{width:110px}
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<div class="demo">Ukázka pro vyzkoušení. Firma je smyšlená a vše, co tu změníte, se ukládá jen ve vašem prohlížeči.</div>
+<div class="demo">Ukázka pro vyzkoušení. Firma je smyšlená a vše, co tu změníte, se ukládá jen ve vašem prohlížeči. <a href="/kalkulacka-na-web/" style="color:inherit;white-space:nowrap">Chci ji na svůj web</a></div>
 <header class="top"><div class="wrap">
   <a href="/" class="btn ghost sm" style="margin-right:4px">← Web</a><div class="logo"><i></i><span id="brandName">Malířství Barvínek</span></div>
   <nav class="tabs" aria-label="Přepnout pohled">
@@ -194,6 +206,7 @@ td .num{width:110px}
         <div id="leadOk" hidden>
           <div class="okmsg">Poptávka je uložená. Tady je její náhled, najdete ji i <a href="#admin">v administraci</a>.</div>
           <div class="doc" id="leadDoc"></div>
+          <p style="margin:0 0 12px">Takhle by poptávka přišla vám. <a href="/?zajem=kalkulacka#kontakt">Chci to na svůj web</a></p>
           <div class="acts"><button class="btn sm" type="button" id="pdfBtn" hidden>Stáhnout PDF</button><button class="btn ghost sm" type="button" id="againBtn">Spočítat znovu</button></div>
           <p class="note" id="pdfMsg" style="margin-top:8px" hidden></p>
         </div>
@@ -276,6 +289,12 @@ td .num{width:110px}
     </div>
   </div>
 </main>
+
+<!-- ===== CHCI NA SVŮJ WEB ===== -->
+<section class="chci" id="chci"><div class="wrap">
+  <div><h2 style="margin:0 0 6px">Chcete takovou na svůj web?</h2><p style="margin:0">Od 6 900 Kč, s vašimi službami, cenami a barvami.</p></div>
+  <div class="acts"><a class="btn" href="/kalkulacka-na-web/">Co je v ceně</a><a class="btn ghost" href="/?zajem=kalkulacka#kontakt">Napsat poptávku</a></div>
+</div></section>
 
 <footer><div class="wrap"><span><a href="/" style="color:#fff">← Zpět na webdesignlab.cz</a> · Ukázka kalkulačky s administrací</span><span>Data jen ve vašem prohlížeči, nic se neodesílá</span></div></footer>
 <div class="toast" id="toast" role="status"></div>
